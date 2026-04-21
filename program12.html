@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MAX 20
+
+int arr[MAX];
+int n = 0;
+
+// ---------------- MENU STATE ----------------
+int STATE = 0;
+/*
+0 = MENU
+1 = GET_SIZE
+2 = GET_VALUES
+*/
+
+// ---------------- SAFE INPUT ----------------
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// ---------------- DISPLAY ARRAY ----------------
+void displayArray() {
+    if (n == 0) {
+        printf("Array is empty\n");
+        return;
+    }
+
+    printf("Array: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+// ---------------- BUBBLE SORT ----------------
+void bubbleSort() {
+    printf("Running Bubble Sort...\n");
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+
+            printf("Comparing %d and %d\n", arr[j], arr[j + 1]);
+
+            if (arr[j] > arr[j + 1]) {
+                printf("Swapping %d and %d\n", arr[j], arr[j + 1]);
+
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Bubble Sort Complete\n");
+}
+
+// ---------------- SELECTION SORT ----------------
+void selectionSort() {
+    printf("Running Selection Sort...\n");
+
+    for (int i = 0; i < n - 1; i++) {
+        int min = i;
+
+        for (int j = i + 1; j < n; j++) {
+            printf("Comparing %d and %d\n", arr[min], arr[j]);
+
+            if (arr[j] < arr[min]) {
+                min = j;
+            }
+        }
+
+        if (min != i) {
+            printf("Swapping %d and %d\n", arr[i], arr[min]);
+
+            int temp = arr[i];
+            arr[i] = arr[min];
+            arr[min] = temp;
+        }
+    }
+
+    printf("Selection Sort Complete\n");
+}
+
+// ---------------- INSERTION SORT ----------------
+void insertionSort() {
+    printf("Running Insertion Sort...\n");
+
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+
+        printf("Key selected: %d\n", key);
+
+        while (j >= 0 && arr[j] > key) {
+            printf("Shifting %d\n", arr[j]);
+
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+    }
+
+    printf("Insertion Sort Complete\n");
+}
+
+// ---------------- QUICK SORT ----------------
+void quickSort(int low, int high) {
+    if (low < high) {
+
+        int pivot = arr[high];
+        int i = low - 1;
+
+        printf("Pivot selected: %d\n", pivot);
+
+        for (int j = low; j < high; j++) {
+            printf("Checking %d\n", arr[j]);
+
+            if (arr[j] < pivot) {
+                i++;
+
+                printf("Swapping %d and %d\n", arr[i], arr[j]);
+
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+
+        int p = i + 1;
+
+        quickSort(low, p - 1);
+        quickSort(p + 1, high);
+    }
+}
+
+// ---------------- MAIN MENU ----------------
+int main() {
+
+    int choice;
+    int value;
+
+    printf("Sorting Environment Ready...\n");
+    printf("1. Create Array to begin.\n");
+
+    while (1) {
+
+        if (STATE == 0) {
+
+            printf("\nSORTING MENU\n");
+            printf("1. Create Array\n");
+            printf("2. Display Array\n");
+            printf("3. Bubble Sort\n");
+            printf("4. Selection Sort\n");
+            printf("5. Insertion Sort\n");
+            printf("6. Quick Sort\n");
+            printf("7. Exit\n");
+            printf("Enter Choice (1-7): ");
+
+            choice = safeInput();
+
+            if ((choice >= 2 && choice <= 6) && n == 0) {
+                printf("Warning: Create Array first!\n");
+                continue;
+            }
+
+            switch (choice) {
+
+                case 1:
+                    printf("Enter Size (Max 20): ");
+                    STATE = 1;
+                    break;
+
+                case 2:
+                    displayArray();
+                    break;
+
+                case 3:
+                    bubbleSort();
+                    break;
+
+                case 4:
+                    selectionSort();
+                    break;
+
+                case 5:
+                    insertionSort();
+                    break;
+
+                case 6:
+                    printf("Running Quick Sort...\n");
+                    quickSort(0, n - 1);
+                    printf("Quick Sort Complete\n");
+                    break;
+
+                case 7:
+                    printf("Terminating...\n");
+                    printf("Clearing Memory...\n");
+                    exit(0);
+
+                default:
+                    printf("Invalid choice\n");
+            }
+        }
+
+        else if (STATE == 1) {
+
+            n = safeInput();
+
+            if (n > 0 && n <= 20) {
+                STATE = 2;
+                printf("Enter element 1:\n");
+            } else {
+                printf("Invalid size!\n");
+                STATE = 0;
+            }
+        }
+
+        else if (STATE == 2) {
+
+            value = safeInput();
+
+            static int index = 0;
+            arr[index++] = value;
+
+            printf("Added %d\n", value);
+
+            if (index < n) {
+                printf("Enter next element:\n");
+            } else {
+                printf("Array Created Successfully\n");
+                index = 0;
+                STATE = 0;
+            }
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

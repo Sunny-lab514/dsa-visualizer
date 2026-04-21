@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Linked Queue Visualizer</title>
+    <link rel="stylesheet" href="linear-queue.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">linked_queue.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program6.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><center><h2>DSA Interactive Lab</h2></center></strong></span>
+            </div>
+            
+            <div class="terminal" id="terminal">
+                <div class="line green">Linked Queue Environment Initialized...</div>
+                <div class="line">Ready for Linked List based Queue operations.</div>
+            </div>
+
+            <div class="menu-list" id="menuList">
+                <p style="text-align: center; font-weight: bold; color: #24292f;">LINEAR QUEUE (LINKED) MENU</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 14px;">
+                    <p>1. Enqueue (Insert)</p>
+                    <p>2. Dequeue (Delete)</p>
+                    <p>3. Display (Traverse)</p>
+                    <p>4. Check isEmpty</p>
+                    <p>5. Check isFull</p>
+                    <p>6. Re-Initialize Queue</p>
+                    <p>7. Exit System</p>
+                </div>
+            </div>
+
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-7):</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">Memory Map (Linked Nodes)</div>
+            <div class="canvas-wrapper">
+                <div class="canvas" id="canvas"></div>
+            </div>
+            <div id="algoStatus" class="algo-status">Front: NULL | Rear: NULL</div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Execution Terminated</h2>
+            <p>Linked Queue memory deallocated. Returning to system...</p>
+            <button onclick="location.reload()">Back</button>
+        </div>
+    </div>
+
+    <script src="linear-queue.js"></script>
+</body>
+</html>

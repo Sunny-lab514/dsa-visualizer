@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX 20
+
+int graph[MAX][MAX];
+int n = 0;
+
+// ---------- SAFE INPUT ----------
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// ---------- DISPLAY MATRIX ----------
+void display() {
+    if (n == 0) {
+        printf("Graph empty!\n");
+        return;
+    }
+
+    printf("Matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            printf("%d ", graph[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// ---------- BFS ----------
+void bfs(int start) {
+    int visited[MAX] = {0};
+    int queue[MAX];
+    int front = 0, rear = 0;
+
+    int order[MAX], k = 0;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    while (front &lt; rear) {
+        int u = queue[front++];
+        order[k++] = u;
+
+        for (int v = 0; v &lt; n; v++) {
+            if (graph[u][v] == 1 && !visited[v]) {
+                visited[v] = 1;
+                queue[rear++] = v;
+            }
+        }
+    }
+
+    printf("Order: ");
+    for (int i = 0; i &lt; k; i++) {
+        printf("%d", order[i]);
+        if (i != k - 1) printf(" -&gt; ");
+    }
+    printf("\n");
+}
+
+// ---------- DFS ----------
+void dfsUtil(int u, int visited[], int order[], int *k) {
+    visited[u] = 1;
+    order[(*k)++] = u;
+
+    for (int v = 0; v &lt; n; v++) {
+        if (graph[u][v] == 1 && !visited[v]) {
+            dfsUtil(v, visited, order, k);
+        }
+    }
+}
+
+void dfs(int start) {
+    int visited[MAX] = {0};
+    int order[MAX], k = 0;
+
+    dfsUtil(start, visited, order, &k);
+
+    printf("Order: ");
+    for (int i = 0; i &lt; k; i++) {
+        printf("%d", order[i]);
+        if (i != k - 1) printf(" -&gt; ");
+    }
+    printf("\n");
+}
+
+// ---------- CREATE GRAPH ----------
+void createGraph() {
+    printf("Enter vertices count: ");
+    n = safeInput();
+
+    if (n &lt;= 0 || n &gt; MAX) {
+        printf("Invalid size!\n");
+        n = 0;
+        return;
+    }
+
+    printf("Enter adjacency matrix (0/1 only):\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("Enter row %d: ", i);
+
+        for (int j = 0; j &lt; n; j++) {
+            int val = safeInput();
+
+            if (val != 0 && val != 1) {
+                printf("Error: Only 0 and 1 allowed!\n");
+                j--;
+                continue;
+            }
+
+            graph[i][j] = val;
+        }
+    }
+
+    printf("Graph Created!\n");
+}
+
+// ---------- MAIN ----------
+int main() {
+    int choice, start;
+
+    while (1) {
+        printf("\n----MENU----\n");
+        printf("1. Create Graph\n");
+        printf("2. Display\n");
+        printf("3. BFS\n");
+        printf("4. DFS\n");
+        printf("5. Exit\n");
+
+        printf("Enter Choice (1-5): ");
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                createGraph();
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                if (n == 0) {
+                    printf("Create graph first!\n");
+                } else {
+                    printf("Enter start node (0-%d): ", n - 1);
+                    start = safeInput();
+
+                    if (start &gt;= 0 && start &lt; n)
+                        bfs(start);
+                    else
+                        printf("Invalid node!\n");
+                }
+                break;
+
+            case 4:
+                if (n == 0) {
+                    printf("Create graph first!\n");
+                } else {
+                    printf("Enter start node (0-%d): ", n - 1);
+                    start = safeInput();
+
+                    if (start &gt;= 0 && start &lt; n)
+                        dfs(start);
+                    else
+                        printf("Invalid node!\n");
+                }
+                break;
+
+            case 5:
+                printf("Exiting...\n");
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

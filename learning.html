@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Learning</title>
+<link rel="stylesheet" href="learning.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <button onclick="goHome()">🏠 Home</button>
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+<div id="startMessage" class="start-message">
+     📖 Start with Basics 📚
+</div>
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- LEFT: THEORY -->
+    <div class="theory">
+        <h2>Theoretical Concepts</h2>
+        <h1 class="title">Introduction to Data Structures</h1>
+        <div class="content">
+            <h3>Data structure is the branch of computer science
+                that unleashes the knowledge of how the data
+                should be organized, how the flow of data should be
+                controlled and how this structure (representation)
+                should be designed and implemented to reduce the
+                complexity and increase efficiency of the algorithm.</h3>
+            <p>It helps in understanding the relationship of one data
+               element with the other and organize it within the memory.
+               In form of Simple<br> – linear relationship for Ex: list of names of moths in a year (overruled in case of first and last month’s
+               names) or <br> in form of Complex <br> – hierarchical or graphical relationship for Ex: location of historical places in a country.</p>
+               <p>Thus data structure helps in analyzing the data, storing
+               it and organizing it in a logical or mathematical manner.</p>
+
+            <h2>Arrays</h2>
+            <p>Arrays are form of Structures of related data items and known to be Static entity with same size throughout program
+               and these are also known as Dynamic data structures.<br>An array is a linear, fundamental data structure that stores a collection of elements of the same data type in contiguous memory locations. It allows efficient, direct access to elements via an index (starting at 0), enabling 
+               time complexity for retrieval. Arrays are commonly used to store fixed-size ordered data. </p>
+        </div>
+
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="program()" >Program 1 →</button>
+        <div class="content">
+            <h2>Singly Linked List</h2>
+            <p><b>Singly-linked List:</b> The simplest kind of linked list is a singly-linked list, which has one link
+               per node. This link points to next node in the list, or to null value or empty list if it is the final node. A singly linked list is a linear data structure composed of a sequence of elements called nodes. Unlike arrays, these nodes are not stored in contiguous memory locations but are connected via pointers.<br> Each node in a singly linked list consists of two parts:
+            <br><i>Data:</i> The actual value or information stored in the node (e.g., an integer or string).
+            <br><i>Next Pointer:</i> A reference (memory address) to the next node in the sequence.
+            <br><i>Head & Tail:</i> The head is a pointer to the first node, while the tail is the last node, whose "next" pointer is set to NULL to signify the end of the list</p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='singly-linked-list.html'">Program 2 →</button>
+        <div class="content">
+            <h2>Static Stack</h2>
+            <p>A static stack (or bounded stack) is a linear, Last-In-First-Out (LIFO) data structure with a fixed, 
+                pre-allocated size, typically implemented using arrays. Unlike dynamic stacks, its capacity cannot change at runtime, making it efficient for memory management but prone to overflow if elements exceed the predefined limit.
+                <br>A static stack relies on a single integer variable, typically called TOP, to manage its elements. 
+                All standard operations on a static stack have a time complexity of O(1).
+                <br>Static stacks are preferred in environments where memory must be strictly controlled, such as:
+                <br><i>Embedded Systems:</i> Systems with very limited RAM where dynamic memory allocation (the "heap") is often forbidden to prevent unpredictable runtime behavior; 
+                <br><i>Function Call Management:</i> Compilers use a "control stack" to store local variables and return addresses for function calls; and
+                <br><i>Expression Evaluation:</i> Converting and solving mathematical notations (Infix to Postfix/Prefix).
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='static-stack.html'">Program 3 →</button>
+        <div class="content">
+            <h2>Linked Stack</h2>
+            <p>
+                A Linked Stack is a dynamic implementation of a stack data structure using a linked list.
+                Unlike a static stack, it does not have a fixed size; it grows and shrinks as needed by allocating memory at runtime. 
+                In a linked stack, each element is a Node containing two parts: 
+                <br>--Data: The actual value stored (e.g., an integer or string) 
+                <br>--Next Pointer: A reference that stores the memory address of the node below it in the stack 
+                <br>Top Pointer: A special variable that always points to the head (the current uppermost node) of the list.If the stack is empty, this pointer is NULL
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='linked-stack.html'">Program 4 →</button>
+        <div class="content">
+            <h2>Circular Queue</h2>
+            <p>A circular queue is an advanced version of a standard linear queue where the last position is connected back to the first position, forming a circular structure
+                This design, often called a Ring Buffer, solves the primary limitation of linear queues: the inability to reuse empty spaces at the front after elements have been deleted.
+                <br>Unlike a linear queue where pointers only move forward, a circular queue uses modular arithmetic to "wrap around" the array
+                This ensures that as long as there is any vacant spot, new elements can be inserted.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='circular-queue.html'">Program 5 →</button>
+        <div class="content">
+            <h2>Linear Queue</h2>
+            <p>A Linear Queue is a linear data structure that follows the First-In, First-Out (FIFO) principle. This means the first element added to the queue will be the first one to be removed, much like a real-world waiting line at a ticket counter.
+                A linear queue is typically implemented using an array or a linked list and maintains two pointers (or indices) to track its boundaries:
+                <br>Front: Points to the first element of the queue (where deletion happens).
+                <br>Rear: Points to the last element of the queue (where insertion happens).
+                <br>The biggest disadvantage of a Linear Queue implemented with an array is memory wastage.
+                As you dequeue elements, the Front pointer moves forward.
+                Even if the slots at the beginning of the array become empty, the Rear eventually reaches the end of the array.
+                The queue will report it is Full, even though there is empty space at the front. This is why Circular Queues were invented.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='linear-queue.html'">Program 6 →</button>
+        <div class="content">
+            <h2>Doubly Linked List</h2>
+            <p>
+                A Doubly Linked List (DLL) is a complex type of linked list in which each node contains a pointer to the previous node as well as the next node in the sequence. Unlike a singly linked list, which only moves forward, a DLL allows for bi-directional traversal.
+                Each node in a Doubly Linked List consists of three parts:
+                <br><i>Prev Pointer:</i> Stores the memory address of the preceding node.
+                <br><i>Data:</i> Stores the actual value (integer, object, etc.).
+                <br><i>Next Pointer:</i> Stores the memory address of the succeeding node.
+                <br>The Head and Tail:
+                The Prev pointer of the Head node is always NULL.
+                The Next pointer of the Tail node is always NULL.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='doubly-linked-list.html'">Program 7 →</button>
+        <div class="content">
+            <h2>How to store Polynomial using Linked List</h2>
+            <p>To store a polynomial using a linked list, each term of the polynomial is represented as a node. Unlike a standard list, each node must store two distinct values: the coefficient and the exponent.
+                Each node contains three parts:
+                <br>Coefficient: The numerical value multiplying the variable (e.g., 5 in ).
+                <br>Exponent: The power to which the variable is raised (e.g., 3 in ).
+                <br>Next Pointer: The address of the next term in the polynomial.
+                <br>In C, the structure looks like this:
+    <pre><code>struct Node {
+        int coeff;
+        int expo;
+        struct Node* next;
+    };
+        </code></pre>
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='polynomial.html'">Program 8 →</button>
+        <div class="content">
+            <h2>BST Traversal</h2>
+            <p>In a Binary Search Tree (BST), traversal is the process of visiting every node in the tree exactly once.
+            <br><b>1. In-order Traversal (Left, Root, Right)</b>
+                This is the most important traversal for a BST because it visits nodes in ascending (sorted) order.
+                Algorithm:
+                Recursively visit the Left subtree.
+                Visit (print/process) the Root node.
+                Recursively visit the Right subtree.
+                Example: For a BST with nodes 5, 3, 8, the output is 3, 5, 8.
+                Use Case: To get a sorted list of all elements or to validate if a binary tree is a BST.
+            <br><b>2. Pre-order Traversal (Root, Left, Right)</b>
+                The root is processed first, followed by the left child and then the right child.
+                Algorithm:
+                Visit (print/process) the Root node.
+                Recursively visit the Left subtree.
+                Recursively visit the Right subtree.
+                Example: For the same BST, the output is 5, 3, 8.
+                Use Case: Used to create a copy of the tree or to serialize the tree into a format that can be easily reconstructed later.
+            <br><b>3. Post-order Traversal (Left, Right, Root)</b>
+                The children are processed before the root.
+                Algorithm:
+                Recursively visit the Left subtree.
+                Recursively visit the Right subtree.
+                Visit (print/process) the Root node.
+                Example: For the same BST, the output is 3, 8, 5.
+                Use Case: Used to delete a tree (delete children before the parent) or to evaluate postfix mathematical expressions.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='bst.html'">Program 9 →</button>
+        <div class="content">
+            <h2>Searching Algorithems</h2>
+            <p>
+                Searching algorithms are essential tools for finding specific items within a collection of data. 
+                While there are many specialized types, Linear Search and Binary Search are the two most fundamental methods used in programming.
+                <br><b>1. Linear Search (Sequential Search):</b> Linear search is the simplest searching technique-- It checks every element in a list one by one until the target is found or the end of the list is reached. 
+                How it Works:
+                Start from the first element (index 0) 
+                Compare the current element with the target value,
+            If they match, return the index 
+            If they do not match, move to the next element 
+            Repeat until the target is found or the list ends 
+            If not found, return -1 
+            Best For:
+            Unsorted data: It does not require any specific order 
+            Small datasets: The overhead of more complex algorithms isn't justified for few items 
+            Linked Lists: Since linked lists don't support fast random access, sequential scanning is often the only option 
+            Complexity: (uses constant extra space) .
+            <br><b>2. Binary Search (Half-Interval Search)</b>
+            Binary search is a highly efficient "divide and conquer" algorithm. 
+            It drastically reduces search time by repeatedly halving the search space 
+            Mandatory Requirement: The data must be sorted (e.g., numerically or alphabetically) before searching .
+            <br><i>How it Works:</i>
+            Compare the target with the middle element of the array 
+            If it matches, the search is successful .
+            If the target is smaller than the middle element, discard the right half and repeat in the left half 
+            If the target is larger, discard the left half and repeat in the right half 
+            Continue until the element is found or the search space is empty 
+            Best For:
+            Large datasets: It can search 1 million items in just ~20 comparisons 
+            Static data: Data that is already sorted and doesn't change frequently . 
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='searching.html'">Program 10 →</button>
+        <div class="content">
+            <h2>Implement BST</h2>
+            <p>A Binary Search Tree (BST) is a node-based, non-linear data structure where each node has at most two children 
+                For every node in a BST, the following rules must be true:
+                <br><i>Left Subtree:</i> All nodes in the left subtree of X contain values strictly less than X's value .
+                <br><i>Right Subtree:</i> All nodes in the right subtree of X contain values strictly greater than X's value.
+                <br><i>Recursive Rule:</i> Both the left and right subtrees must also be valid Binary Search Trees.
+                <br><i>Uniqueness:</i> Typically, every node has a unique key, and duplicates are not allowed.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='bst-detail.html'">Program 11 →</button>
+        <div class="content">
+            <h2>Sorting Algorithms</h2>
+            <p>
+                Sorting algorithms organize data in a specific order (usually ascending). They vary based on how they move elements and their efficiency.
+                <br><b>1. Bubble Sort:</b> The simplest sorting algorithm. It repeatedly "bubbles" the largest element to the end of the array by comparing and swapping adjacent items.
+               <br><i>Mechanism:</i>
+               <br>Compare the first two elements. If the first is greater than the second, swap them.
+               Move to the next pair and repeat until the end of the array (the largest item is now at the last position).
+               Repeat the entire process for the remaining items until the list is sorted.
+               Key Fact: It is highly inefficient for large datasets but very easy to implement.
+               <br><b>2. Selection Sort</b>
+                Concept: It works by repeatedly "selecting" the smallest (or largest) element from the unsorted part and moving it to the sorted part.
+                <br><i>Mechanism:</i>
+                <br>Find the minimum element in the unsorted array.
+                Swap it with the element at the current starting position.
+                Move the boundary of the sorted section one step forward and repeat.
+                Key Fact: It performs the minimum number of swaps (O(n)) compared to other simple sorts, which can be useful if swapping is expensive.
+                <br><b>3. Insertion Sort</b>
+                Concept: Mimics how you sort a deck of playing cards. It builds the sorted array one item at a time by "inserting" each new element into its correct position.
+                <br><i>Mechanism:</i>
+                <br>Assume the first element is sorted.
+                Take the next element and compare it with elements in the sorted portion (to its left).
+                Shift elements to the right until you find the correct spot for the current element.
+                Key Fact: Very efficient for small datasets or data that is already "nearly sorted."
+                <br><b>4. Quick Sort</b>
+                Concept: A highly efficient "Divide and Conquer" algorithm. It picks an element as a pivot and partitions the array around it.
+                <br><i>Mechanism:</i>
+                <br>Pivot Selection: Pick an element (first, last, middle, or random).
+                Partitioning: Rearrange the array so that all elements smaller than the pivot are on the left, and all elements larger are on the right.
+                Recursion: Recursively apply the same logic to the left and right sub-arrays.
+               Key Fact: It is generally faster in practice than other algorithms (like Merge Sort) because it works "in-place" without needing extra memory.
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='sorting.html'">Program 12 →</button>
+        <div class="content">
+            <h2>Graph Traversal</h2>
+            <p>Graph traversal refers to the process of visiting every node in a graph exactly once in an organised manner .
+               The two primary strategies are Breadth-First Search (BFS) and Depth-First Search (DFS).
+               <br><b>1. Breadth-First Search (BFS)</b>
+BFS explores the graph in "layers" or levels 
+It visits all direct neighbours of the starting node before moving to nodes that are two steps away, and so on 
+Data Structure: Uses a Queue (First-In, First-Out) 
+<br><i>Mechanism:</i>
+<br>Place the starting node in a queue and mark it as visited 
+While the queue is not empty, remove the front node 
+Find all unvisited neighbours of that node, mark them visited, and add them to the queue 
+Best For: Finding the shortest path in an unweighted graph because it explores all nearby nodes first 
+Applications: Peer-to-peer networks, GPS navigation systems, and social network analysis (like "friend of a friend" suggestions) 
+<br><b>2. Depth-First Search (DFS)</b>
+DFS explores as far as possible along a single branch before backtracking 
+Imagine walking through a maze and following one path to its end before returning to try another 
+Data Structure: Uses a Stack (Last-In, First-Out) or Recursion 
+<br><i>Mechanism:</i>
+<br>Start at a node and mark it as visited 
+Move to an unvisited neighbour and repeat recursively 
+If a node has no unvisited neighbours, backtrack to the previous node and continue exploring from there 
+Best For: Problems involving exhaustive exploration or structure analysis, such as solving puzzles or checking for connectivity 
+Applications: Cycle detection, topological sorting (e.g., scheduling tasks with dependencies), and maze solving
+            </p>
+        </div>
+        <!--  PROGRAM BUTTON -->
+        <button class="program-btn" onclick="location.href='graph.html'">Program 13 →</button>
+    </div>
+</div>
+<div class="back-center">
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+<section class="about">
+    <h2> About Us</h2>
+    <div class="about-container">
+        <div class="about-left">
+            <h3><tab>~Er. Sunny Verma</tab> </h3>
+            <p>
+                This project focuses on bridging the gap between theoretical concepts
+                and practical understanding using animations and step-by-step execution.
+                My goal is to make DSA easy and accessible for beginners.
+            </p>
+        </div>
+        <div class="about-right">
+            <div class="profile-card">
+                <p><strong>Course:</strong> MCA</p>
+                <P></P><strong>Graduation:</strong> BCA [CGPA: 8.24]</P>
+                <P></P><strong>Academics:</strong> Grade: A+ [90%]</P>
+                <P></P><strong>Skills:</strong> Core Computer Science Knowledge, Mentoring & Guidance, Adaptive Teaching, and Full Stack Developer with AI</P>
+                <P></P><strong>Contact:</strong> vermasunny502@gmail.com</P>
+                <P></P><strong>Mobile:</strong> xxxxxxx801</P>
+                <P><strong>Loc:</strong> UIET-IV, CSJM University Cmpus, Kanpur</p>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="learning.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+:root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --highlight: rgba(240, 136, 62, 0.3);
+    --text: #c9d1d9;
+    --stack-cell: #21262d;
+}
+
+body, html { margin: 0; height: 100vh; width: 100vw; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.app-wrapper { display: flex; height: 100vh; width: 100vw; }
+
+.panel { height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); opacity: 0; visibility: hidden; flex: 0; }
+.panel.active { flex: 1; opacity: 1; visibility: visible; border-right: 1px solid var(--border); }
+.panel.visualization.active { flex: 1.5; }
+
+.interaction-hub { flex: 2 !important; opacity: 1 !important; visibility: visible !important; background: #ffffff; }
+.panel-header { background: #21262d; padding: 12px; font-size: 11px; color: #8b949e; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+
+/* Source Code */
+.c-editor { background: var(--bg); }
+.code-content { flex: 1; padding: 15px; font-size: 12px; line-height: 1.6; overflow-y: auto; color: #79c0ff; font-family: 'Consolas', monospace; }
+.line-highlight { background: var(--highlight); border-left: 3px solid #f0883e; color: #fff; }
+
+/* Terminal & Menu */
+.terminal { flex: 1; padding: 20px; overflow-y: auto; background: #f6f8fa; border-bottom: 1px solid #d0d7de; font-family: 'Consolas', monospace; }
+.line.green { color: #1a7f37; font-weight: bold; }
+.line.red { color: #cf222e; }
+.menu-list { padding: 15px; background: #fff; border-bottom: 1px solid #eee; }
+
+/* Input Zone */
+.gui-input-zone { padding: 20px; background: #fff; border-top: 1px solid #d0d7de; }
+.input-wrapper { display: flex; gap: 10px; margin-top: 10px; }
+input { flex: 1; padding: 12px; border: 2px solid #d0d7de; border-radius: 6px; font-size: 16px; }
+#sendBtn { background: #24292f; color: white; border: none; padding: 0 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+/* Stack Visualization */
+.visualization { background: var(--bg); }
+.canvas { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: 40px; overflow-y: auto; }
+.stack-container { 
+    display: flex; 
+    flex-direction: column-reverse; 
+    width: 120px; 
+    border: 4px solid var(--border); 
+    border-top: none; 
+    border-radius: 0 0 8px 8px; 
+    padding: 5px;
+    background: rgba(255,255,255,0.02);
+}
+.stack-element { 
+    height: 45px; 
+    margin: 2px 0; 
+    background: var(--stack-cell); 
+    border: 1px solid var(--accent); 
+    color: white; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: bold; 
+    border-radius: 4px;
+    animation: slideIn 0.3s ease-out;
+}
+.stack-element.top-node { border-color: #f0883e; box-shadow: 0 0 10px #f0883e; }
+
+@keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.algo-status { padding: 15px; color: #fff; text-align: center; font-size: 20px; background: #161b22; font-family: monospace; }
+
+/* Overlay */
+/* Overlay Fix - Premium Contrast */
+.overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0, 0, 0, 0.85); 
+    backdrop-filter: blur(10px); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 2000; 
+}
+
+.card { 
+    background: #161b22; 
+    padding: 40px 60px; 
+    border-radius: 16px; 
+    text-align: center; 
+    border: 1px solid rgba(255, 123, 114, 0.5); /* Soft Red border */
+    box-shadow: 0 0 30px rgba(207, 34, 46, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05); 
+    max-width: 400px;
+}
+
+.card h2 { 
+    color: #ff7b72; /* Bright Red/Salmon for Heading */
+    margin-bottom: 15px; 
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.card p { 
+    color: #c9d1d9; 
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.card button { 
+    background: #21262d; 
+    color: #58a6ff; 
+    border: 1px solid #30363d; 
+    padding: 12px 40px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.card button:hover { 
+    background: #58a6ff; 
+    color: #ffffff; 
+    border-color: #58a6ff;
+    box-shadow: 0 0 15px rgba(88, 166, 255, 0.4);
+}
+.hidden { display: none !important; }
+.home-btn { background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; margin-right: 5px; font-size: 12px; }

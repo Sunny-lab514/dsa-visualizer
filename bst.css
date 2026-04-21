@@ -1,0 +1,78 @@
+:root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --highlight: rgba(240, 136, 62, 0.3);
+    --text: #c9d1d9;
+    --node-bg: #1f2937;
+}
+
+body, html { 
+    margin: 0; padding: 0; height: 100vh; width: 100vw; 
+    overflow: hidden; font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+}
+
+.app-wrapper { display: flex; height: 100vh; width: 100vw; }
+
+.panel { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.panel.c-editor, .panel.visualization { 
+    flex: 0; width: 0; opacity: 0; visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); 
+    background: var(--bg);
+}
+
+.panel.active { flex: 1; opacity: 1; visibility: visible; border: 1px solid var(--border); }
+.panel.visualization.active { flex: 1.5; position: relative; }
+
+.interaction-hub { flex: 1 0 100%; background: #ffffff; transition: 0.8s; }
+.app-wrapper:has(.panel.active) .interaction-hub { flex: 1.2; border-left: 1px solid #d0d7de; border-right: 1px solid #d0d7de; }
+
+.panel-header { background: #21262d; padding: 12px; font-size: 11px; color: #8b949e; border-bottom: 1px solid var(--border); }
+.code-content { flex: 1; padding: 15px; font-size: 13px; font-family: 'Consolas', monospace; color: #79c0ff; overflow-y: auto; background: var(--bg); }
+.line-highlight { background: var(--highlight); border-left: 3px solid #f0883e; color: #fff; }
+
+.terminal { flex: 1; padding: 20px; overflow-y: auto; background: #f6f8fa; font-family: monospace; }
+.line { margin-bottom: 5px; color: #24292f; }
+.line.green { color: #1a7f37; font-weight: bold; }
+.line.red { color: #cf222e; }
+
+.menu-list { padding: 15px; background: #fff; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+.menu-grid p { margin: 0; padding: 8px; background: #f1f8ff; border-radius: 4px; font-size: 14px; }
+
+.gui-input-zone { padding: 20px; border-top: 1px solid #d0d7de; }
+.input-wrapper { display: flex; gap: 10px; margin-top: 10px; }
+input { flex: 1; padding: 12px; border: 2px solid #d0d7de; border-radius: 6px; }
+#sendBtn { background: #24292f; color: white; border: none; padding: 0 20px; border-radius: 6px; cursor: pointer; }
+
+/* Tree Visualization Logic */
+.canvas { flex: 1; position: relative; overflow: auto; padding: 20px; background: radial-gradient(circle, #1c2128 1px, transparent 1px); background-size: 20px 20px; }
+.bst-node {
+    position: absolute;
+    width: 45px; height: 45px;
+    background: var(--node-bg);
+    border: 2px solid var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; transition: all 0.5s ease;
+    z-index: 2;
+}
+.node-highlight { background: #f0883e !important; transform: scale(1.2); }
+
+.connector {
+    position: absolute;
+    background: #30363d;
+    height: 2px;
+    transform-origin: left center;
+    z-index: 1;
+}
+
+.overlay { position: fixed; inset: 0; background: rgba(1, 4, 9, 0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.card { background: #161b22; padding: 40px; border-radius: 12px; color: white; border: 2px solid #cf222e; text-align: center; }
+.hidden { display: none !important; }
+.algo-status { background: #21262d; color: #fff; padding: 15px; text-align: center; }
+.home-btn { background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; margin-right: 5px; font-size: 12px; }

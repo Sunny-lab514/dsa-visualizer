@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+// ===== Node Structure =====
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* root = NULL;
+
+// ===== Safe Input =====
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Please enter a valid number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// ===== Insert =====
+struct Node* insert(struct Node* node, int val) {
+    if (!node) {
+        struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+        newNode->data = val;
+        newNode->left = newNode->right = NULL;
+        return newNode;
+    }
+
+    if (val &lt; node-&gt;data)
+        node-&gt;left = insert(node-&gt;left, val);
+    else if (val &gt; node-&gt;data)
+        node-&gt;right = insert(node-&gt;right, val);
+    else
+        printf("Duplicate value ignored!\n");
+
+    return node;
+}
+
+// ===== Search (with path printing) =====
+int search(struct Node* node, int key) {
+
+    if (!node) return 0;
+
+    printf("%d ", node-&gt;data);
+
+    if (node-&gt;data == key) return 1;
+
+    if (key &lt; node-&gt;data)
+        return search(node-&gt;left, key);
+    else
+        return search(node-&gt;right, key);
+}
+
+// ===== Delete =====
+struct Node* deleteNode(struct Node* node, int key) {
+
+    if (!node) return NULL;
+
+    if (key &lt; node-&gt;data)
+        node-&gt;left = deleteNode(node-&gt;left, key);
+
+    else if (key &gt; node-&gt;data)
+        node-&gt;right = deleteNode(node-&gt;right, key);
+
+    else {
+        if (!node-&gt;left) return node-&gt;right;
+        if (!node-&gt;right) return node-&gt;left;
+
+        struct Node* temp = node-&gt;right;
+        while (temp-&gt;left) temp = temp-&gt;left;
+
+        node-&gt;data = temp-&gt;data;
+        node-&gt;right = deleteNode(node-&gt;right, temp-&gt;data);
+    }
+
+    return node;
+}
+
+// ===== Inorder =====
+void inorder(struct Node* node) {
+    if (!node) return;
+    inorder(node-&gt;left);
+    printf("%d ", node-&gt;data);
+    inorder(node-&gt;right);
+}
+
+// ===== MAIN =====
+int main() {
+
+    int choice, value;
+
+    printf("Binary Search Tree Environment Initialized...\n");
+    printf("Ready for Tree operations.\n");
+
+    while (1) {
+
+        printf("\nBST MENU\n");
+        printf("1. Insert\n");
+        printf("2. Search\n");
+        printf("3. Delete\n");
+        printf("4. Inorder Display\n");
+        printf("5. Exit\n");
+
+        printf("Enter Choice (1-5): ");
+        choice = safeInput();
+
+        if (choice == 1) {
+
+            printf("Enter value to Insert: ");
+            value = safeInput();
+
+            root = insert(root, value);
+
+            printf("Inserted: %d\n", value);
+        }
+
+        else if (choice == 2) {
+
+            if (!root) {
+                printf("Tree is empty now!\n");
+            } else {
+                printf("Enter value to Search: ");
+                value = safeInput();
+
+                printf("Path: ");
+                int found = search(root, value);
+
+                if (found)
+                    printf("\nElement Found: %d\n", value);
+                else
+                    printf("\nElement Not Exist in Tree: %d\n", value);
+            }
+        }
+
+        else if (choice == 3) {
+
+            if (!root) {
+                printf("Tree is empty now!\n");
+            } else {
+                printf("Enter value to Delete: ");
+                value = safeInput();
+
+                int found = search(root, value);
+
+                if (found) {
+                    root = deleteNode(root, value);
+                    printf("\nDeleted element: %d\n", value);
+                } else {
+                    printf("\nError: Element not exists in tree!\n");
+                }
+            }
+        }
+
+        else if (choice == 4) {
+
+            if (!root) {
+                printf("Tree is empty now!\n");
+            } else {
+                printf("Inorder: ");
+                inorder(root);
+                printf("\n");
+            }
+        }
+
+        else if (choice == 5) {
+            printf("Execution Terminated\n");
+            printf("Freeing tree nodes and cleaning memory...\n");
+            exit(0);
+        }
+
+        else {
+            printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

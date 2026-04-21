@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+// Node structure
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+// Safe input
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter a number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// Create node
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Memory allocation failed!\n");
+        return NULL;
+    }
+    newNode->data = value;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+// Insert
+struct Node* insert(struct Node* root, int value) {
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value &lt; root-&gt;data) {
+        root-&gt;left = insert(root-&gt;left, value);
+    }
+    else if (value &gt; root-&gt;data) {
+        root-&gt;right = insert(root-&gt;right, value);
+    }
+    else {
+        printf("Duplicate value not allowed!\n");
+    }
+
+    return root;
+}
+
+// Traversals
+void preorder(struct Node* root) {
+    if (root == NULL) return;
+    printf("%d ", root-&gt;data);
+    preorder(root-&gt;left);
+    preorder(root-&gt;right);
+}
+
+void inorder(struct Node* root) {
+    if (root == NULL) return;
+    inorder(root-&gt;left);
+    printf("%d ", root-&gt;data);
+    inorder(root-&gt;right);
+}
+
+void postorder(struct Node* root) {
+    if (root == NULL) return;
+    postorder(root-&gt;left);
+    postorder(root-&gt;right);
+    printf("%d ", root-&gt;data);
+}
+
+// Free memory
+void freeTree(struct Node* root) {
+    if (root == NULL) return;
+    freeTree(root-&gt;left);
+    freeTree(root-&gt;right);
+    free(root);
+}
+
+// Main Menu
+int main() {
+    struct Node* root = NULL;
+    int choice, value;
+
+    while (1) {
+        printf("\n===== BST MENU =====\n");
+        printf("1. Insert Node\n");
+        printf("2. Preorder Traversal\n");
+        printf("3. Inorder Traversal\n");
+        printf("4. Postorder Traversal\n");
+        printf("5. Exit\n");
+        printf("Enter choice: ");
+
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                printf("Enter value: ");
+                value = safeInput();
+                root = insert(root, value);
+                printf("Node %d inserted successfully.\n", value);
+                break;
+
+            case 2:
+                if (root == NULL) {
+                    printf("No nodes are existing, enter nodes first!\n");
+                } else {
+                    printf("Preorder: ");
+                    preorder(root);
+                    printf("\n");
+                }
+                break;
+
+            case 3:
+                if (root == NULL) {
+                    printf("No nodes are existing, enter nodes first!\n");
+                } else {
+                    printf("Inorder: ");
+                    inorder(root);
+                    printf("\n");
+                }
+                break;
+
+            case 4:
+                if (root == NULL) {
+                    printf("No nodes are existing, enter nodes first!\n");
+                } else {
+                    printf("Postorder: ");
+                    postorder(root);
+                    printf("\n");
+                }
+                break;
+
+            case 5:
+                printf("Exiting program...\n");
+                freeTree(root);
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

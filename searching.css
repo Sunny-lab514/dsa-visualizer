@@ -1,0 +1,245 @@
+:root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --highlight: rgba(240, 136, 62, 0.3);
+    --text: #c9d1d9;
+    --search-found: #238636;
+    --search-focus: #f0883e;
+}
+
+body, html { 
+    margin: 0; 
+    height: 100vh; 
+    width: 100vw; 
+    overflow: hidden; 
+    position: fixed; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; 
+}
+
+.app-wrapper { display: flex; height: 100vh; width: 100vw; }
+
+.panel { 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+    transition: all 0.6s ease; 
+}
+
+/* Panels Visibility */
+.panel.c-editor, 
+.panel.visualization { 
+    flex: 0; 
+    width: 0; 
+    opacity: 0; 
+    visibility: hidden; 
+    border: none; 
+    background: var(--bg); 
+}
+
+.panel.active { 
+    flex: 1; 
+    opacity: 1; 
+    visibility: visible; 
+    border-right: 1px solid var(--border); 
+}
+
+.panel.visualization.active { flex: 1.5; }
+
+/* Interaction Hub */
+.interaction-hub { 
+    flex: 2; 
+    background: #ffffff; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.panel-header { 
+    background: #21262d; 
+    padding: 12px; 
+    font-size: 11px; 
+    color: #8b949e; 
+    letter-spacing: 1px; 
+    border-bottom: 1px solid var(--border); 
+}
+
+.hub-header { 
+    padding: 10px; 
+    border-bottom: 1px solid #d0d7de;  /* ✅ FIXED (typo tha yaha) */
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.hub-header span {
+    flex: 1;
+}
+/* Terminal & Menu */
+.terminal { 
+    flex: 1; 
+    padding: 20px; 
+    overflow-y: auto; 
+    background: #f6f8fa; 
+    border-bottom: 1px solid #d0d7de; 
+    font-family: monospace; 
+}
+
+.menu-list { 
+    padding: 15px; 
+    background: #fff; 
+    border-bottom: 1px solid #eee; 
+    font-size: 14px; 
+}
+
+.line.green { color: #1a7f37; font-weight: bold; }
+.line.red { color: #cf222e; font-weight: bold; }
+
+/* Input Zone */
+.gui-input-zone { 
+    padding: 20px; 
+    background: #fff; 
+    border-top: 1px solid #d0d7de; 
+}
+
+.input-wrapper { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 10px; 
+}
+
+input { 
+    flex: 1; 
+    padding: 12px; 
+    border: 2px solid #d0d7de; 
+    border-radius: 6px; 
+    font-size: 16px; 
+}
+
+#sendBtn { 
+    background: #24292f; 
+    color: white; 
+    border: none; 
+    padding: 0 20px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+/* Visualization Canvas */
+.canvas { 
+    padding: 40px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    overflow: auto; 
+    flex: 1; 
+}
+
+.array-slot { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 5px; 
+}
+
+.box { 
+    width: 50px; 
+    height: 50px; 
+    border: 2px solid var(--accent); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 4px; 
+    background: #161b22; 
+    color: white; 
+    font-weight: bold; 
+    transition: all 0.3s; 
+}
+
+.idx-label { 
+    color: #8b949e; 
+    font-size: 12px; 
+}
+
+/* Highlight Classes */
+.box.checking { 
+    border-color: var(--search-focus); 
+    box-shadow: 0 0 15px var(--search-focus); 
+    transform: scale(1.1); 
+}
+
+.box.found { 
+    background: var(--search-found); 
+    border-color: #3fb950; 
+}
+
+.pointer-label { 
+    font-size: 10px; 
+    font-weight: bold; 
+    padding: 2px 5px; 
+    border-radius: 3px; 
+}
+
+.low { background: #58a6ff; color: black; }
+.mid { background: #f0883e; color: black; }
+.high { background: #ff7b72; color: black; }
+
+/* Code Highlighting */
+.code-content { 
+    flex: 1; 
+    padding: 15px; 
+    font-size: 12px; 
+    line-height: 1.6; 
+    overflow-y: auto; 
+    color: #79c0ff; 
+    font-family: monospace; 
+}
+
+.line-highlight { 
+    background: var(--highlight); 
+    border-left: 3px solid #f0883e; 
+    color: #fff; 
+}
+
+/* Overlays */
+.overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(1, 4, 9, 0.85); 
+    backdrop-filter: blur(8px); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 2000; 
+}
+
+.card { 
+    background: #161b22; 
+    padding: 40px; 
+    border-radius: 16px; 
+    text-align: center; 
+    border: 2px solid #cf222e; 
+    color: white; 
+}
+
+.hidden { display: none !important; }
+
+.home-btn { 
+    background: #007bff; 
+    color: white; 
+    border: none; 
+    padding: 8px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+
+.algo-status { 
+    padding: 15px; 
+    background: #21262d; 
+    color: white; 
+    text-align: center; 
+    font-size: 18px; 
+}

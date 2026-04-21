@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Singly Linked List Visualizer</title>
+    <link rel="stylesheet" href="singly-linked-list.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">source_code.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program2.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><Center><H2>DSA Interactive Lab</H2></Center></strong></span>
+            </div>
+            <div class="terminal" id="terminal">
+    <div class="line green">Linked List Environment Initialized...</div>
+    <div class="line">Welcome! Perform operations to see the visualization.</div>
+</div>
+
+<div class="menu-list" id="menuList">
+    <p style="text-align: center; font-weight: bold;">Operations MENU</p>
+    <p>1. Display List</p>
+    <p>2. Insert at Beginning</p>
+    <p>3. Insert at Middle (Position)</p>
+    <p>4. Insert at End</p>
+    <p>5. Delete from Beginning</p>
+    <p>6. Delete from Middle (Position)</p>
+    <p>7. Delete from End</p>
+    <p>8. Exit</p>
+</div>
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-8):</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">Memory Map (Heap Allocation)</div>
+            <div class="canvas" id="canvas"></div>
+            <div id="algoStatus" class="algo-status">Visualization of Linked List Structure</div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Execution Terminated</h2>
+            <p>Deallocating all nodes... Memory cleaned.</p>
+            <button onclick="location.reload()">Back</button>
+        </div>
+    </div>
+
+    <script src="singly-linked-list.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+:root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --highlight: rgba(240, 136, 62, 0.3);
+    --text: #c9d1d9;
+}
+
+body, html { margin: 0; height: 100%; background: #010409; font-family: 'Consolas', monospace; color: var(--text); overflow: hidden; }
+.app-wrapper { display: flex; height: 100vh; width: 100vw; }
+
+.panel { transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1); border-right: 1px solid var(--border); overflow: hidden; }
+.hidden { flex: 0 !important; width: 0 !important; opacity: 0; }
+
+.c-editor { flex: 1; background: var(--bg); display: flex; flex-direction: column; }
+.interaction-hub { flex: 1.5; background: #ffffff; color: #1f2328; display: flex; flex-direction: column; z-index: 10; }
+.visualization { flex: 1.2; background: var(--bg); display: flex; flex-direction: column; }
+
+.panel-header { background: #21262d; padding: 12px; font-size: 11px; color: #8b949e; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+
+/* Code Section */
+.code-content { padding: 15px; font-size: 13px; line-height: 1.8; overflow-y: auto; color: #79c0ff; white-space: nowrap; }
+.line-highlight { background: var(--highlight); border-left: 3px solid #f0883e; color: #fff; font-weight: bold; }
+
+/* Terminal */
+.terminal { flex: 1; padding: 25px; overflow-y: auto; font-size: 14px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+.menu-list {
+    flex-shrink: 0; 
+    padding: 15px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+}
+.line.green { color: #1a7f37; font-weight: bold; }
+.line.red { color: #cf222e; }
+
+/* Input Zone */
+.gui-input-zone { padding: 25px; background: #fff; }
+#promptLabel { font-weight: bold; margin-bottom: 10px; color: #57606a; }
+.input-wrapper { display: flex; gap: 12px; }
+input { flex: 1; padding: 14px; border: 2px solid #d0d7de; border-radius: 8px; font-size: 16px; font-family: inherit; }
+input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.15); }
+button { padding: 0 25px; background: #24292f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+/* Memory Boxes */
+.canvas { padding: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.cell { width: 55px; height: 55px; border: 2px solid #30363d; display: flex; align-items: center; justify-content: center; border-radius: 8px; position: relative; transition: 0.4s; background: #161b22; }
+.cell.active { border-color: #f0883e; background: var(--highlight); transform: translateY(-10px); }
+.cell-idx { position: absolute; bottom: -20px; font-size: 10px; color: #8b949e; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.card { background: #161b22; padding: 40px; border-radius: 12px; text-align: center; border: 1px solid #30363d; }
+.home-btn { padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;}

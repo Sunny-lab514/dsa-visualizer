@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graph Traversal Visualizer</title>
+    <link rel="stylesheet" href="graph.css">
+</head>
+<body>                    
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">Graph_algo</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program13.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><Center><H2>DSA Interactive Lab</H2></Center></strong></span>
+            </div>
+            <div class="terminal" id="terminal">
+                <div class="line green">Graph Environment Initialized...</div>
+            </div>
+            <div class="menu-list" id="menuList">
+                <p style="text-align: center; font-weight: bold;">----MENU----</p>
+                <div class="menu-grid">
+                <p>1. Create Graph</p><p>2. Display </p><p> 3. BFS </p><p> 4. DFS </p><p> 5. Exit</p>
+            </div>
+            </div>
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-5):</div>
+                <div class="input-wrapper">
+                    <input type="text" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">Adjacency Matrix Mapping</div>
+            <div class="canvas-wrapper">
+    <svg id="edgeCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></svg>
+    <div class="canvas" id="canvas"></div>
+</div>
+            <div id="algoStatus" class="algo-status">Awaiting Input...</div>
+        </div>
+    </div>
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card"><h2>Exiting...</h2><button onclick="location.reload()">Back</button></div>
+    </div>
+    <script src="graph.js"></script>
+</body>
+</html>

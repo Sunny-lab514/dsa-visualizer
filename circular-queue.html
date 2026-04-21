@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circular Queue Visualizer</title>
+    <link rel="stylesheet" href="circular-queue.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">circular_queue.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program5.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><center><h2>DSA Interactive Lab</h2></center></strong></span>
+            </div>
+            
+            <div class="terminal" id="terminal">
+                <div class="line green">System Booted... Circular Queue Logic Active.</div>
+                <div class="line">Max Size is set to 5 as per C code.</div>
+            </div>
+
+            <div class="menu-list" id="menuList">
+                <p style="text-align: center; font-weight: bold; margin-bottom: 8px;">OPERATIONS MENU</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 14px;">
+                    <p>1. Enqueue (Insertion)</p>
+                    <p>2. Dequeue (Deletion)</p>
+                    <p>3. Display (Traversal)</p>
+                    <p>4. Check isEmpty</p>
+                    <p>5. Check isFull</p>
+                    <p>6. Re-Initialize Queue</p>
+                    <p>7. Exit</p>
+                </div>
+            </div>
+
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-7):</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">Circular Buffer (Memory Visualization)</div>
+            <div class="canvas" id="canvas">
+                <div class="queue-ring" id="queueRing"></div>
+            </div>
+            <div id="algoStatus" class="algo-status">Front: -1 | Rear: -1</div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Execution Terminated</h2>
+            <p>Queue memory released. Buffer cleared.</p>
+            <button onclick="location.reload()">Back</button>
+        </div>
+    </div>
+
+    <script src="circular-queue.js"></script>
+</body>
+</html>

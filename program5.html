@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+// Safe Input
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter a number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// isEmpty
+int isEmpty() {
+    return (front == -1);
+}
+
+// isFull
+int isFull() {
+    return ((rear + 1) % MAX == front);
+}
+
+// Enqueue
+void enqueue(int value) {
+    if (isFull()) {
+        printf("Overflow! Queue is full.\n");
+        return;
+    }
+
+    if (front == -1) {
+        front = rear = 0;
+    } else {
+        rear = (rear + 1) % MAX;
+    }
+
+    queue[rear] = value;
+
+    printf("Success: Enqueued %d at index %d\n", value, rear);
+}
+
+// Dequeue
+void dequeue() {
+    if (isEmpty()) {
+        printf("Underflow! Queue is empty.\n");
+        return;
+    }
+
+    printf("Dequeued element: %d\n", queue[front]);
+
+    if (front == rear) {
+        front = rear = -1;
+    } else {
+        front = (front + 1) % MAX;
+    }
+}
+
+// Display
+void display() {
+    if (isEmpty()) {
+        printf("Queue is empty.\n");
+        return;
+    }
+
+    printf("Queue elements: ");
+
+    int i = front;
+    while (1) {
+        printf("%d", queue[i]);
+        if (i == rear) break;
+        printf(" ");
+        i = (i + 1) % MAX;
+    }
+    printf("\n");
+}
+
+// Check Empty
+void checkEmpty() {
+    if (isEmpty())
+        printf("Result: Queue is EMPTY\n");
+    else
+        printf("Result: Queue is NOT EMPTY\n");
+}
+
+// Check Full
+void checkFull() {
+    if (isFull())
+        printf("Result: Queue is FULL\n");
+    else
+        printf("Result: Queue is NOT FULL\n");
+}
+
+// Initialize
+void initialize() {
+    front = rear = -1;
+    printf("Queue re-initialized.\n");
+}
+
+// Menu
+void menu() {
+    printf("---------------------------\n");
+    printf("Ready for next operation.\n");
+    printf("1. Enqueue\n");
+    printf("2. Dequeue\n");
+    printf("3. Display\n");
+    printf("4. isEmpty\n");
+    printf("5. isFull\n");
+    printf("6. Initialize Queue\n");
+    printf("7. Exit\n");
+    printf("Enter Choice (1-7): ");
+}
+
+// Main
+int main() {
+    int choice, value;
+
+    while (1) {
+        menu();
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                if (isFull()) {
+                    printf("Overflow! Queue is full.\n");
+                } else {
+                    printf("Enter Value to Enqueue:\n");
+                    value = safeInput();
+                    enqueue(value);
+                }
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                checkEmpty();
+                break;
+
+            case 5:
+                checkFull();
+                break;
+
+            case 6:
+                initialize();
+                break;
+
+            case 7:
+                printf("Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid Choice! Please enter 1-7.\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,162 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f4f6f9;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    align-items: center;
+}
+
+.topbar button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    padding: 30px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* THEORY */
+.theory {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* CONTENT */
+.content {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/*  PROGRAM BUTTON (SLIDER STYLE) */
+.program-btn {
+    margin-top: 40px;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+    background: linear-gradient(90deg, orange, red);
+    color: white;
+
+    transition: 0.4s;
+}
+
+/*  ANIMATION */
+.program-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px orange;
+}
+.title {
+    text-align: center;
+}
+.back-center {
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+
+    margin: 5px 0;           
+    padding: 3px;             
+
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* halka shadow */
+}
+.back-center button {
+    padding: 8px 18px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+/* START MESSAGE */
+.start-message {
+    position: fixed;
+    top: 70px; 
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+
+    font-size: 16px;
+    opacity: 0;
+
+    transition: 0.5s ease;
+    z-index: 9999;
+    box-shadow: 0 0 15px rgba(255,140,66,0.6);
+}
+
+/* SHOW */
+.start-message.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+.about {
+    padding: 80px;
+    background: #06090f;
+}
+.about h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #f4f6f9;
+}
+
+.about-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.about-left {
+    flex: 1;
+}
+
+.about-left h3 {
+    margin-bottom: 20px;
+    color: #ff8c42;
+}
+
+.about-left p {
+    margin-bottom: 15px;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.about-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    color: #f4f6f9;
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,140,66,0.4);
+}
+
+.profile-card p {
+    margin: 10px 0;
+}

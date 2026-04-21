@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BST Visualizer - Interactive Lab</title>
+    <link rel="stylesheet" href="bst.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">bst_operations.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program9.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><center><h2>DSA Interactive Lab</h2></center></strong></span>
+            </div>
+            <div class="terminal" id="terminal">
+                <div class="line green">Binary Search Tree Environment Initialized...</div>
+                <div class="line">Ready for insertion and traversals.</div>
+            </div>
+
+            <div class="menu-list" id="menuList">
+                <p style="text-align: center; font-weight: bold; color: #007bff;">BINARY SEARCH TREE MENU</p>
+                <div class="menu-grid">
+                    <p>1. Insert Node</p>
+                    <p>2. Preorder Traversal</p>
+                    <p>3. Inorder Traversal</p>
+                    <p>4. Postorder Traversal</p>
+                    <p>5. Exit</p>
+                </div>
+            </div>
+
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-5):</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">BST Recursive Visualization</div>
+            <div class="canvas" id="canvas">
+                </div>
+            <div id="algoStatus" class="algo-status">Root is NULL. Tree is ready for nodes.</div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Execution Terminated</h2>
+            <p>Recursive memory stack cleared. BST destroyed.</p>
+            <button onclick="location.reload()">Back</button>
+        </div>
+    </div>
+
+    <script src="bst.js"></script>
+</body>
+</html>

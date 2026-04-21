@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MAX 100
+
+int arr[MAX];
+int n = 0;
+int maxLimit;
+
+// Display Function
+void display() {
+    if (n == 0) {
+        printf("Array is empty.\n");
+        return;
+    }
+
+    printf("Array Elements: ");
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d", arr[i]);
+        if (i != n - 1) printf(", ");
+    }
+    printf("\n");
+}
+
+// Insert Function
+void insert(int pos, int value) {
+    printf("Calling insert()\n");
+
+    if (n &gt;= maxLimit) {
+        printf("Overflow! Array Full.\n");
+        return;
+    }
+
+    if (pos &lt; 0 || pos &gt; n) {
+        printf("Invalid Position!\n");
+        return;
+    }
+
+    for (int i = n; i &gt; pos; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[pos] = value;
+    n++;
+
+    printf("Inserted %d at index %d\n", value, pos);
+
+    printf("Current Array: ");
+    display();
+}
+
+// Delete Function
+void deleteElement(int pos) {
+    printf("Calling delete()\n");
+
+    if (n == 0) {
+        printf("Underflow!\n");
+        return;
+    }
+
+    if (pos &lt; 0 || pos &gt;= n) {
+        printf("Invalid Position!\n");
+        return;
+    }
+
+    for (int i = pos; i &lt; n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+
+    n--;
+
+    printf("Deleted element at index %d\n", pos);
+
+    printf("Updated Array: ");
+    display();
+}
+
+// Linear Search
+void linearSearch(int key) {
+    if (n == 0) {
+        printf("Array is empty.\n");
+        return;
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        if (arr[i] == key) {
+            printf("Element found at index %d\n", i);
+            return;
+        } else {
+            printf("Not Exist in Array!\n");
+        }
+    }
+}
+
+// Bubble Sort
+void bubbleSort() {
+    if (n &lt; 2) {
+        printf("Nothing to sort.\n");
+        return;
+    }
+
+    printf("Running Bubble Sort Algorithm...\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n - i - 1; j++) {
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Array sorted successfully.\n");
+}
+
+// Safe Input
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter a number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// Menu
+void menu() {
+    printf("---------------------------\n");
+    printf("Menu Ready...\n");
+    printf("1. Display Array\n");
+    printf("2. Insert Element\n");
+    printf("3. Delete Element\n");
+    printf("4. Linear Search\n");
+    printf("5. Bubble Sort\n");
+    printf("6. Exit\n");
+    printf("Enter Your Choice (1-6): ");
+}
+
+// Main
+int main() {
+    int choice, pos, value, key;
+
+    printf("Enter Size of Array to Initialize: ");
+    maxLimit = safeInput();
+
+    if (maxLimit &lt;= 0 || maxLimit &gt; 100) {
+        printf("Invalid Size! Enter size between 1 and 100\n");
+        return 0;
+    }
+
+    printf("Memory allocated for %d elements (Max Capacity: 100).\n", maxLimit);
+
+    while (1) {
+        menu();
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                display();
+                break;
+
+            case 2:
+                printf("Enter Position (0 to %d): ", n);
+                pos = safeInput();
+
+                printf("Position %d selected.\n", pos);
+
+                printf("Enter Value to Insert: ");
+                value = safeInput();
+
+                insert(pos, value);
+                break;
+
+            case 3:
+                printf("Enter Index to Delete (0 to %d): ", n - 1);
+                pos = safeInput();
+
+                deleteElement(pos);
+                break;
+
+            case 4:
+                printf("Enter element to search: ");
+                key = safeInput();
+
+                linearSearch(key);
+                break;
+
+            case 5:
+                bubbleSort();
+                break;
+
+            case 6:
+                printf("Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice, try again.\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

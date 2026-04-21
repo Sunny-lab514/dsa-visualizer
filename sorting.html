@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="singly-linked-list.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor" id="leftPanel">
+            <div class="panel-header">sorting_logic.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program12.html'">Full Code</button>
+                <button class="home-btn" onclick="window.history.back()">⬅ Back</button>
+                <span><strong><Center><h2>DSA Interactive Lab</h2></Center></strong></span>
+            </div>
+            <div class="terminal" id="terminal">
+                <div class="line green">Sorting Environment Ready...</div>
+                <div class="line">1. Create Array to begin.</div>
+            </div>
+
+            <div class="menu-list" id="menuList">
+                <p style="text-align: center; font-weight: bold;">Sorting MENU</p>
+                <p>1. Create Array</p><p>2. Display Array </p><p>3. Bubble Sort</p>
+                <p>4. Selection Sort</p><p>5. Insertion Sort</p> <p>6. Quick Sort</p>
+                <p>7. Exit</p>
+            </div>
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Choice (1-7):</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization" id="rightPanel">
+            <div class="panel-header">Array Visualization</div>
+            <div class="canvas" id="canvas"></div>
+            <div id="algoStatus" class="algo-status">Awaiting Input...</div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Terminating</h2>
+            <p>Clearing Memory...</p>
+            <button onclick="location.reload()">Back</button>
+        </div>
+    </div>
+    <script src="sorting.js"></script>
+</body>
+</html>

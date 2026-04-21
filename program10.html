@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MAX 100
+
+int arr[MAX];
+int n = 0;
+
+// State machine
+int currentState = 0;
+/*
+0 = MENU
+1 = GET_SIZE
+2 = COLLECT_ELEMENTS
+3 = LINEAR_SEARCH
+4 = BINARY_SEARCH
+*/
+
+int targetSize = 0;
+int currentCount = 0;
+
+// Safe input (JS validation jaisa)
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Please enter a valid number\n");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// Check sorted
+int isSorted() {
+    for (int i = 0; i < n - 1; i++) {
+        if (arr[i] > arr[i+1]) return 0;
+    }
+    return 1;
+}
+
+// Display array
+void displayArray() {
+    if (n == 0) {
+        printf("Array is empty! Create it first.\n");
+        return;
+    }
+
+    printf("Array: [");
+    for (int i = 0; i < n; i++) {
+        printf("%d", arr[i]);
+        if (i != n - 1) printf(", ");
+    }
+    printf("]\n");
+}
+
+// Linear Search
+void runLinearSearch(int key) {
+    printf("Running Linear Search...\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("Checking index %d...\n", i);
+
+        if (arr[i] == key) {
+            printf("Element %d found at index %d\n", key, i);
+            return;
+        }
+    }
+
+    printf("Element %d not found.\n", key);
+}
+
+// Binary Search
+void runBinarySearch(int key) {
+    int low = 0, high = n - 1;
+
+    printf("Running Binary Search...\n");
+
+    while (low &lt;= high) {
+        int mid = (low + high) / 2;
+
+        printf("L=%d, M=%d, H=%d\n", low, mid, high);
+
+        if (arr[mid] == key) {
+            printf("Element %d found at index %d\n", key, mid);
+            return;
+        }
+        else if (arr[mid] &lt; key) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+
+    printf("Element %d not found.\n", key);
+}
+
+// MAIN
+int main() {
+
+    int choice, value;
+
+    printf("Searching Environment Initialized...\n");
+    printf("Ready for Linear & Binary Search operations.\n");
+
+    while (1) {
+
+        if (currentState == 0) {
+            printf("\nSEARCH MENU\n");
+            printf("1. Create Array (Input elements)\n");
+            printf("2. Display Array\n");
+            printf("3. Linear Search\n");
+            printf("4. Binary Search (Requires Sorted Array)\n");
+            printf("5. Exit\n");
+            printf("Enter Choice (1-5): ");
+
+            choice = safeInput();
+
+            switch (choice) {
+
+                case 1:
+                    printf("Enter number of elements (n):\n");
+                    currentState = 1;
+                    break;
+
+                case 2:
+                    displayArray();
+                    break;
+
+                case 3:
+                case 4:
+                    if (n == 0) {
+                        printf("No nodes are existing, enter nodes first!\n");
+                    }
+                    else if (choice == 4 && !isSorted()) {
+                        printf("Array must be sorted for Binary Search!\n");
+                    }
+                    else {
+                        printf("Enter element to search:\n");
+                        currentState = (choice == 3) ? 3 : 4;
+                    }
+                    break;
+
+                case 5:
+                    printf("Execution Terminated\n");
+                    printf("Array cleared from memory. Session ended.\n");
+                    exit(0);
+
+                default:
+                    printf("Invalid choice!\n");
+            }
+        }
+
+        else if (currentState == 1) {
+
+            targetSize = safeInput();
+
+            if (targetSize > 0) {
+                n = 0;
+                currentCount = 0;
+
+                printf("Creating array of size %d...\n", targetSize);
+                printf("Enter Element 1:\n");
+
+                currentState = 2;
+            } else {
+                printf("Invalid size!\n");
+                currentState = 0;
+            }
+        }
+
+        else if (currentState == 2) {
+
+            value = safeInput();
+
+            arr[currentCount] = value;
+            currentCount++;
+            n++;
+
+            printf("Added %d at index %d\n", value, currentCount - 1);
+
+            if (currentCount < targetSize) {
+                printf("Enter Element %d:\n", currentCount + 1);
+            } else {
+                printf("Array fully created with %d elements.\n", targetSize);
+                currentState = 0;
+            }
+        }
+
+        else if (currentState == 3) {
+
+            value = safeInput();
+            runLinearSearch(value);
+
+            currentState = 0;
+        }
+
+        else if (currentState == 4) {
+
+            value = safeInput();
+            runBinarySearch(value);
+
+            currentState = 0;
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

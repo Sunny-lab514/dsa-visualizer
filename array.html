@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Array Visualizer</title>
+    <link rel="stylesheet" href="array.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="panel c-editor hidden" id="leftPanel">
+            <div class="panel-header">source_code.c</div>
+            <div class="code-content" id="cCodeBody"></div>
+        </div>
+
+        <div class="panel interaction-hub">
+            <div class="hub-header">
+                <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+                <button class="home-btn" onclick="location.href='program1.html'">Full Code</button>
+                <button class="home-btn" onclick="goBack()">⬅ Back</button>
+                <span><strong><center><H2>DSA Interactive Lab</H2></center></strong></span>
+            </div>
+
+            <div class="terminal" id="terminal">
+                <div class="line green">System Initialized...</div>
+                <div class="line">Welcome, My Dear Friend... Setup the environment to begin.</div>
+                <hr>
+                <div class="menu-list" id="menuList">
+                    <p style="text-align: center; font-weight: bold;">Operations what you want to perform (MENU)</P>
+                    <p>1. Display Array (Traversing)</p>
+                    <p>2. Insert Element (Insertion)</p>
+                    <p>3. Delete Element (Deletion)</p>
+                    <p>4. Linear Search (Searching)</p>
+                    <p>5. Bubble Sort (Sorting)</p>
+                    <p>6. Exit</p>
+                </div>
+            </div>
+
+            <div class="gui-input-zone">
+                <div id="promptLabel">Enter Size of Array to Initialize:</div>
+                <div class="input-wrapper">
+                    <input type="number" id="mainInput" autofocus autocomplete="off" placeholder="Type here...">
+                    <button id="sendBtn">Execute</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel visualization hidden" id="rightPanel">
+            <div class="panel-header">Memory Map (RAM)</div>
+            <div class="canvas" id="canvas"></div>
+            <div id="algoStatus" class="algo-status"><Center>Visualization of Memory Structure</Center></div>
+        </div>
+    </div>
+
+    <div id="exitScreen" class="overlay hidden">
+        <div class="card">
+            <h2>Execution Terminated</h2>
+            <p>Thank you for using the DSA Visualizer. The memory has been deallocated safely.</p>
+            <button onclick="location.reload()">Back </button>
+        </div>
+    </div>
+
+    <script src="array.js"></script>
+</body>
+</html>

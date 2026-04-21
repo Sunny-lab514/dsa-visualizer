@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+// Node structure
+struct Node {
+    int coeff;
+    int exp;
+    struct Node* next;
+};
+
+// Safe input
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter a number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// Create node
+struct Node* createNode(int c, int e) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Memory allocation failed!\n");
+        return NULL;
+    }
+    newNode->coeff = c;
+    newNode->exp = e;
+    newNode->next = NULL;
+    return newNode;
+}
+
+// Insert WITHOUT merging
+struct Node* insertRaw(struct Node* head, int c, int e) {
+    struct Node* newNode = createNode(c, e);
+    if (newNode == NULL) return head;
+
+    if (head == NULL || head-&gt;exp &lt; e) {
+        newNode-&gt;next = head;
+        return newNode;
+    }
+
+    struct Node* temp = head;
+
+    while (temp-&gt;next != NULL && temp-&gt;next-&gt;exp &gt;= e) {
+        temp = temp-&gt;next;
+    }
+
+    newNode-&gt;next = temp-&gt;next;
+    temp-&gt;next = newNode;
+
+    return head;
+}
+
+// Create Polynomial
+struct Node* createPolynomial(int polyNum) {
+    int n;
+    printf("\nInitializing Polynomial %d\n", polyNum);
+    printf("Enter number of terms: ");
+    n = safeInput();
+
+    if (n &lt;= 0) {
+        printf("Invalid number of terms!\n");
+        return NULL;
+    }
+
+    struct Node* head = NULL;
+
+    for (int i = 0; i &lt; n; i++) {
+        int c, e;
+
+        printf("\nTerm %d:\n", i + 1);
+
+        printf("Enter coefficient: ");
+        c = safeInput();
+
+        printf("Enter exponent: ");
+        e = safeInput();
+
+        if (e &lt; 0) {
+            printf("Exponent must be non-negative!\n");
+            i--;
+            continue;
+        }
+
+        head = insertRaw(head, c, e);
+    }
+
+    printf("Polynomial %d created successfully.\n", polyNum);
+    return head;
+}
+
+// Display
+void display(struct Node* head) {
+    if (head == NULL) {
+        printf("Polynomial is empty.\n");
+        return;
+    }
+
+    struct Node* temp = head;
+
+    while (temp != NULL) {
+        printf("%dx^%d", temp-&gt;coeff, temp-&gt;exp);
+        if (temp-&gt;next != NULL)
+            printf(" + ");
+        temp = temp-&gt;next;
+    }
+    printf("\n");
+}
+
+// Addition using map
+struct Node* addPolynomials(struct Node* p1, struct Node* p2) {
+    int map[1000] = {0};
+
+    struct Node* temp;
+
+    temp = p1;
+    while (temp != NULL) {
+        map[temp-&gt;exp] += temp-&gt;coeff;
+        temp = temp-&gt;next;
+    }
+
+    temp = p2;
+    while (temp != NULL) {
+        map[temp-&gt;exp] += temp-&gt;coeff;
+        temp = temp-&gt;next;
+    }
+
+    struct Node* result = NULL;
+
+    for (int i = 999; i &gt;= 0; i--) {
+        if (map[i] != 0) {
+            result = insertRaw(result, map[i], i);
+        }
+    }
+
+    return result;
+}
+
+// Free memory
+void freeList(struct Node* head) {
+    struct Node* temp;
+    while (head != NULL) {
+        temp = head;
+        head = head-&gt;next;
+        free(temp);
+    }
+}
+
+// Main Menu
+int main() {
+    struct Node *poly1 = NULL, *poly2 = NULL, *result = NULL;
+    int choice;
+
+    while (1) {
+        printf("\n===== POLYNOMIAL MENU =====\n");
+        printf("1. Create Polynomial 1\n");
+        printf("2. Create Polynomial 2\n");
+        printf("3. Display Polynomial 1\n");
+        printf("4. Display Polynomial 2\n");
+        printf("5. Add Polynomials\n");
+        printf("6. Display Result\n");
+        printf("7. Exit\n");
+        printf("Enter choice: ");
+
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                freeList(poly1);
+                poly1 = createPolynomial(1);
+                break;
+
+            case 2:
+                freeList(poly2);
+                poly2 = createPolynomial(2);
+                break;
+
+            case 3:
+                printf("Polynomial 1: ");
+                display(poly1);
+                break;
+
+            case 4:
+                printf("Polynomial 2: ");
+                display(poly2);
+                break;
+
+            case 5:
+                if (poly1 == NULL || poly2 == NULL) {
+                    printf("Error: Create both polynomials first!\n");
+                } else {
+                    freeList(result);
+                    result = addPolynomials(poly1, poly2);
+                    printf("Polynomials added successfully.\n");
+                }
+                break;
+
+            case 6:
+                printf("Result: ");
+                display(result);
+                break;
+
+            case 7:
+                printf("Exiting program...\n");
+                freeList(poly1);
+                freeList(poly2);
+                freeList(result);
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

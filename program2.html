@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="program.css">
+</head>
+<body style="background-color:#1e1e1e; color:#00ffcc; font-family:monospace; padding:20px;">
+<div class="topbar">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+<pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+// Node structure
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct Node* head = NULL;
+
+// Safe Input
+int safeInput() {
+    int x;
+    while (scanf("%d", &x) != 1) {
+        printf("Invalid input! Enter a number: ");
+        while (getchar() != '\n');
+    }
+    return x;
+}
+
+// Create Node
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (!newNode) {
+        printf("Memory allocation failed!\n");
+        return NULL;
+    }
+    newNode->data = value;
+    newNode->next = NULL;
+    return newNode;
+}
+
+// Display
+void display() {
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    struct Node* temp = head;
+    printf("List: ");
+
+    while (temp != NULL) {
+        printf("%d -&gt; ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+// Insert Beginning
+void insertBeginning(int value) {
+    struct Node* newNode = createNode(value);
+    if (!newNode) return;
+
+    newNode->next = head;
+    head = newNode;
+
+    printf("Inserted %d at beginning\n", value);
+}
+
+// Insert End
+void insertEnd(int value) {
+    struct Node* newNode = createNode(value);
+    if (!newNode) return;
+
+    if (head == NULL) {
+        head = newNode;
+        printf("Inserted %d at end\n", value);
+        return;
+    }
+
+    struct Node* temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+
+    printf("Inserted %d at end\n", value);
+}
+
+// Insert Middle
+void insertMiddle(int pos, int value) {
+    if (pos &lt; 0) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    if (pos == 0) {
+        insertBeginning(value);
+        return;
+    }
+
+    struct Node* temp = head;
+    for (int i = 0; i &lt; pos - 1; i++) {
+        if (temp == NULL) {
+            printf("Invalid position!\n");
+            return;
+        }
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    struct Node* newNode = createNode(value);
+    if (!newNode) return;
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+
+    printf("Inserted %d at position %d\n", value, pos);
+}
+
+// Delete Beginning
+void deleteBeginning() {
+    if (head == NULL) {
+        printf("Underflow! List is empty.\n");
+        return;
+    }
+
+    struct Node* temp = head;
+    head = head->next;
+    free(temp);
+
+    printf("Deleted from beginning\n");
+}
+
+// Delete End
+void deleteEnd() {
+    if (head == NULL) {
+        printf("Underflow! List is empty.\n");
+        return;
+    }
+
+    if (head->next == NULL) {
+        free(head);
+        head = NULL;
+        printf("Deleted from end\n");
+        return;
+    }
+
+    struct Node* temp = head;
+    while (temp->next->next != NULL)
+        temp = temp->next;
+
+    free(temp->next);
+    temp->next = NULL;
+
+    printf("Deleted from end\n");
+}
+
+// Delete Middle
+void deleteMiddle(int pos) {
+    if (head == NULL) {
+        printf("Underflow! List is empty.\n");
+        return;
+    }
+
+    if (pos &lt; 0) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    if (pos == 0) {
+        deleteBeginning();
+        return;
+    }
+
+    struct Node* temp = head;
+    for (int i = 0; i &lt; pos - 1; i++) {
+        if (temp->next == NULL) {
+            printf("Invalid position!\n");
+            return;
+        }
+        temp = temp->next;
+    }
+
+    if (temp->next == NULL) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    struct Node* del = temp->next;
+    temp->next = del->next;
+    free(del);
+
+    printf("Deleted from position %d\n", pos);
+}
+
+// Menu
+void menu() {
+    printf("---------------------------\n");
+    printf("Menu Ready...\n");
+    printf("1. Display\n");
+    printf("2. Insert at Beginning\n");
+    printf("3. Insert at Middle\n");
+    printf("4. Insert at End\n");
+    printf("5. Delete from Beginning\n");
+    printf("6. Delete from Middle\n");
+    printf("7. Delete from End\n");
+    printf("8. Exit\n");
+    printf("Enter Choice (1-8): ");
+}
+
+// Main
+int main() {
+    int choice, value, pos;
+
+    while (1) {
+        menu();
+        choice = safeInput();
+
+        switch (choice) {
+
+            case 1:
+                display();
+                break;
+
+            case 2:
+                printf("Enter value:\n");
+                value = safeInput();
+                insertBeginning(value);
+                break;
+
+            case 3:
+                printf("Enter position:\n");
+                pos = safeInput();
+                printf("Enter value:\n");
+                value = safeInput();
+                insertMiddle(pos, value);
+                break;
+
+            case 4:
+                printf("Enter value:\n");
+                value = safeInput();
+                insertEnd(value);
+                break;
+
+            case 5:
+                deleteBeginning();
+                break;
+
+            case 6:
+                printf("Enter position:\n");
+                pos = safeInput();
+                deleteMiddle(pos);
+                break;
+
+            case 7:
+                deleteEnd();
+                break;
+
+            case 8:
+                printf("Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+</code></pre>
+</body>
+</html>

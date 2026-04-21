@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- TOP INFO BAR -->
+<div class="topbar">
+    <div class="top-left">~Er. Sunny Verma</div>
+
+    <div class="top-center">
+        Under Guidance of <span>Prof. Rabins Porwal</span>
+    </div>
+
+    <div class="top-right">CSJMU</div>
+</div>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-left">
+        <h1>Learn Data Structures Visually </h1>
+        <p>From Basic Array to Advance Graph — Understand with Animations & Live Output</p>
+        <div class="buttons">
+            <button class="btn primary" id="startBtn" onclick="startLearning()">Start Learning</button>
+            <div class="dropdown">
+    <button class="btn secondary" id="exploreBtn" onclick="toggleDropdown(event)">Explore Topics</button>
+    <div class="dropdown-menu" id="dropdownMenu">
+        <a href="array.html">Array</a>
+        <a href="singly-linked-list.html">Singly Linked List</a>
+        <a href="static-stack.html">Static Stack</a>
+        <a href="linked-stack.html">Linked Stack</a>
+        <a href="circular-queue.html">Circular Queue</a>
+        <a href="linear-queue.html">Linear Queue</a>
+        <a href="doubly-linked-list.html">Doubly Linked List</a>
+        <a href="polynomial.html">Polynomial</a>
+        <a href="bst.html">Binary Search Tree</a>
+        <a href="searching.html">Searching Algorithms</a>
+        <a href="bst-detail.html">BST_IN_Detail</a>
+        <a href="sorting.html">Sorting Algorithms</a>
+        <a href="graph.html">Graph Traversal</a>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="array"></div>
+        <div class="graph">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics">
+    <h2 id="topicsHeading">What do you want to learn?</h2>
+    <div class="cards">
+    <div class="card" onclick="openCategory('array')">Array</div>
+    <div class="card" onclick="openCategory('stack')">Stack</div>
+    <div class="card" onclick="openCategory('queue')">Queue</div>
+    <div class="card" onclick="openCategory('linked')">Linked List</div>
+    <div class="card" onclick="openCategory('tree')">Tree</div>
+    <div class="card" onclick="openCategory('graph')">Graph</div>
+    </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+        <div class="step">1. Choose Data Structure</div>
+        <div class="step">2. Select Operation</div>
+        <div class="step">3. Watch & Learn</div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why Choose Us?</h2>
+
+    <div class="feature-cards">
+        <div class="feature">Live Code Simulation</div>
+        <div class="feature">Step-by-Step Visualization</div>
+        <div class="feature">Beginner Friendly</div>
+        <div class="feature">Menu Driven Programs</div>
+    </div>
+</section>
+<!-- CTA -->
+<section class="cta">
+    <h2>Ready to Master DSA?</h2>
+
+    <button class="cta-btn" onclick="ctaAction()">Get Started Now</button>
+
+    <!-- NEW BUTTON  -->
+    <div class="synopsis-wrapper">
+        <button class="synopsis-btn" onclick="openSynopsis()">
+            How to create this project ?
+        </button>
+    </div>
+</section>
+<!-- ABOUT US -->
+<section class="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+        <div class="about-left">
+            <h3>Hi, I'm Sunny Verma 👋</h3>
+            <p>
+                I am currently pursuing MCA in 2026 and completing bachelor's in Computer Application.
+                I created this platform to help students understand Data Structures
+                in a simple, visual and interactive way.
+            </p>
+
+            <p>
+                This project focuses on bridging the gap between theoretical concepts
+                and practical understanding using animations and step-by-step execution.
+            </p>
+
+            <p>
+                My goal is to make DSA easy and accessible for beginners.
+            </p>
+        </div>
+
+        <div class="about-right">
+            <div class="profile-card">
+                <p><strong>🎓 Course:</strong> MCA</p>
+                <p><strong>Graduation:</strong> CA [Cumulative Grade: 8.24]</p>
+                <p><strong>Academics:</strong> Grade: A+ [90%]</p>
+                <p><strong>Skills:</strong> Core Computer Science Knowledge, Mentoring & Guidance</p>
+                <p><strong>Contact:</strong> vermasunny502@gmail.com</p>
+                <p><strong>Mobile:</strong> xxxxxxx801</p>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="script.js"></script>
+</body>
+</html>

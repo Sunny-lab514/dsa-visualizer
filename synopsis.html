@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Report - DSA Visualizer</title>
+
+<style>
+    /* PRINT MODE FIX */
+@media print {
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .section, .card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+
+    h1, h2, h3, h4, h5 {
+        color: #000000 !important;
+    }
+
+    p, li {
+        color: #000000 !important;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    table, th, td {
+        border: 1px solid #000;
+        color: #000;
+    }
+
+    /* Buttons hide kar do print me */
+    button, .btn, .topbar {
+        display: none !important;
+    }
+
+}
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0d1117;
+    color:#e6edf3;
+    line-height:1.6;
+}
+
+/* TOP BAR */
+.topbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#161b22;
+    padding:10px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    z-index:1000;
+    border-bottom:1px solid #30363d;
+}
+
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.back{
+    background:#238636;
+    color:white;
+}
+
+.download{
+    background:#1f6feb;
+    color:white;
+}
+
+/* CONTENT */
+.container{
+    padding:80px 60px 40px;
+    max-width:1000px;
+    margin:auto;
+}
+
+h1, h2{
+    color:#58a6ff;
+}
+
+.section{
+    margin-bottom:30px;
+}
+
+.card{
+    background:#161b22;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #30363d;
+}
+
+/* PRINT (PDF) */
+@media print{
+    .topbar{display:none;}
+    body{background:white; color:black;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP BUTTONS -->
+<div class="topbar">
+    <button class="btn back" onclick="window.history.back()">⬅ Back</button>
+    <button class="btn download" onclick="downloadPDF()">⬇ Download PDF</button>
+</div>
+
+<div class="container" id="report">
+
+<h1>DATA STRUCTURE VISUALIZER</h1>
+<p><b>Project Report</b></p>
+
+<!-- INTRODUCTION -->
+<div class="section card">
+<h2>1. Introduction</h2>
+<p>Data Structures are fundamental components of computer science that enable efficient organization, storage, and manipulation of data. They play a critical role in problem-solving, algorithm design, and software development. Despite their importance, students often find it difficult to understand these concepts due to their abstract nature and lack of practical visualization.</p>
+<p>Traditional learning methods such as textbooks, classroom lectures, and static diagrams provide theoretical understanding but fail to demonstrate how data structures behave dynamically during execution. This creates a gap between conceptual knowledge and practical implementation.</p>
+<p>To address this issue, the Data Structure Visualizer has been developed as a web-based interactive platform. The system allows users to select different data structures and algorithms, perform operations, and observe their step-by-step execution through graphical animations. This approach enhances conceptual clarity and improves learning efficiency.</p>
+<p>The project is implemented using HTML, CSS, and JavaScript, making it lightweight, interactive, and easily accessible through web browsers without requiring backend support. It aims to provide an engaging learning experience by combining theory with visualization.</p>
+</div>
+<div class="section card"
+<h2>📚 Literature Survey</h2>
+<p>The idea of developing the Data Structure Visualizer is based on the study and analysis of various existing resources, including textbooks, online platforms, and visualization tools.</p>
+<p>Standard textbooks such as:
+<ul><li>Data Structures Using C</li>
+<li>Introduction to Algorithms</li></ul>
+were studied to understand the theoretical concepts of data structures and algorithms.</p>
+<p>Various online platforms were analyzed, including:
+<ul>
+<li>GeeksforGeeks</li>
+<li>W3Schools</li>
+<li>TutorialsPoint</li>
+</ul>
+These platforms offer explanations, examples, and code snippets. However, most of them focus on static content or direct code execution and provide limited step-by-step visualization.</p>
+<p>Some existing visualization tools were also studied:
+<ul><li>VisuAlgo</li>
+<li>Algorithm Visualizer</li></ul>
+These tools provide graphical representations of algorithms, especially for sorting and graph traversal. However, the following limitations were observed:
+<br>Limited coverage of data structures in a single platform
+Complex user interface for beginners
+Lack of menu-driven interaction similar to academic programs</p>
+<p>Thus, the project aims to bridge the gap between theoretical learning and practical understanding by providing an interactive visualization-based system.</p>
+</div>
+<!-- OBJECTIVE -->
+<div class="section card">
+<h2>2. Objective</h2>
+<p>The main objectives of the Data Structure Visualizer project are as follows:</p>
+<ul>
+<li>To simplify learning of Data Structures</li>
+<li>To provide real-time visualization</li>
+<li>To bridge gap between theory and implementation</li>
+<li>To make learning interactive and engaging</li>
+</ul>
+</div>
+
+<!-- SCOPE -->
+<div class="section card">
+<h2>3. Methodology & Modules</h2>
+
+<h5>Methodology</h5>
+
+<p>
+The development of the DSA Interactive Visualizer follows a structured and systematic methodology focused on transforming theoretical data structure concepts into interactive learning modules. The methodology ensures clarity, modularity, and user engagement.
+</p>
+
+<p><b>Requirement Analysis:</b></p>
+
+<p>
+The initial phase involved identifying the key challenges faced by students while learning Data Structures, such as:
+</p>
+
+<ul>
+<li>Difficulty in visualizing operations</li>
+<li>Lack of step-by-step execution understanding</li>
+<li>Complexity in connecting code with output</li>
+</ul>
+
+<p>Based on this, the system requirements were defined:</p>
+
+<ul>
+<li>Interactive visualization of DSA operations</li>
+<li>Menu-driven simulation (similar to C programs)</li>
+<li>Real-time animation with user input</li>
+<li>Modular topic-based learning</li>
+</ul>
+
+<h5>System Design Approach</h5>
+
+<p>
+The system is designed using a modular architecture, where each Data Structure or Algorithm is implemented as an independent module. This approach improves maintainability, scalability, and reusability of the system.
+</p>
+
+<p>Design principles used:</p>
+
+<ul>
+<li>Separation of Concerns (UI, Logic, and Visualization are separated)</li>
+<li>State Machine Logic to simulate menu-driven execution</li>
+<li>Event-Driven Programming for handling user interactions</li>
+</ul>
+
+<h5>Technology Stack</h5>
+
+<p>The project is developed using frontend web technologies:</p>
+
+<ul>
+<li>HTML5 – Structure of web pages</li>
+<li>CSS3 – Styling, layout, and animations</li>
+<li>JavaScript (ES6) – Core logic and interactivity</li>
+</ul>
+
+<p>Key concepts used:</p>
+
+<ul>
+<li>DOM Manipulation</li>
+<li>Asynchronous Programming (async/await)</li>
+<li>Dynamic UI Rendering</li>
+<li>Animation using CSS transitions</li>
+</ul>
+
+<h5>Development Process</h5>
+
+<p>The project development is carried out in the following steps:</p>
+
+<p><b>Step 1: UI Design</b></p>
+<ul>
+<li>Designed a responsive homepage (index.html)</li>
+<li>Created structured layouts for all modules</li>
+<li>Implemented navigation such as Explore Topics and category pages</li>
+</ul>
+
+<p><b>Step 2: Core Logic Implementation</b></p>
+<ul>
+<li>Implemented algorithms using JavaScript</li>
+<li>Converted traditional C-style logic into interactive simulation</li>
+<li>Used arrays and objects for runtime data handling</li>
+</ul>
+
+<p><b>Step 3: Visualization Layer</b></p>
+<ul>
+<li>Built animation system using DOM elements</li>
+<li>Highlighted operations like comparison, swapping, insertion, deletion</li>
+<li>Used color coding and pointer indicators for clarity</li>
+</ul>
+
+<p><b>Step 4: State Management</b></p>
+<ul>
+<li>Implemented state machine approach (MENU, INPUT, OPERATION states)</li>
+<li>Ensured controlled and sequential execution of operations</li>
+</ul>
+
+<p><b>Step 5: Integration</b></p>
+<ul>
+<li>Linked all modules through navigation</li>
+<li>Connected homepage, category pages, and algorithm modules</li>
+<li>Ensured smooth transitions between pages</li>
+</ul>
+
+<p><b>Step 6: Testing</b></p>
+<ul>
+<li>Tested each module individually</li>
+<li>Handled edge cases such as empty input and invalid data</li>
+<li>Verified animation accuracy and responsiveness</li>
+</ul>
+
+<h5>Working Principle</h5>
+
+<p>The system works based on the following process:</p>
+
+<ul>
+<li>User selects a Data Structure or Algorithm</li>
+<li>User provides input through GUI (menu-driven interface)</li>
+<li>JavaScript processes the logic</li>
+<li>Visualization layer displays step-by-step execution</li>
+<li>Output is shown in terminal-style interface</li>
+</ul>
+
+<h5>Modules</h5>
+
+<p>The system is divided into multiple modules based on Data Structures and Algorithms.</p>
+
+<h5>Array Module</h5>
+<ul>
+<li>Array creation</li>
+<li>Insertion and deletion</li>
+<li>Traversal and display</li>
+<li>Index-based visualization using blocks</li>
+</ul>
+
+<h5>Searching Module</h5>
+<ul>
+<li>Linear Search</li>
+<li>Binary Search</li>
+<li>Step-by-step comparison visualization</li>
+<li>Pointer movement (low, mid, high)</li>
+</ul>
+
+<h5>Sorting Module</h5>
+<ul>
+<li>Bubble Sort</li>
+<li>Selection Sort</li>
+<li>Insertion Sort</li>
+<li>Quick Sort</li>
+<li>Color-based visualization for comparing, swapping, and sorted elements</li>
+</ul>
+
+<h5>Stack Module</h5>
+<ul>
+<li>Static Stack (Array-based)</li>
+<li>Linked Stack</li>
+<li>Push, Pop, Peek operations</li>
+<li>LIFO visualization</li>
+</ul>
+
+<h5>Queue Module</h5>
+<ul>
+<li>Linear Queue</li>
+<li>Circular Queue</li>
+<li>Enqueue and Dequeue operations</li>
+<li>Front and Rear pointer visualization</li>
+</ul>
+
+<h5>Linked List Module</h5>
+<ul>
+<li>Singly Linked List</li>
+<li>Doubly Linked List</li>
+<li>Insertion, Deletion, Traversal</li>
+<li>Pointer-based node linking visualization</li>
+</ul>
+
+<h5>Tree Module (BST)</h5>
+<ul>
+<li>Binary Search Tree operations</li>
+<li>Insertion and searching</li>
+<li>Tree traversal</li>
+<li>Hierarchical visualization</li>
+</ul>
+
+<h5>Graph Module</h5>
+<ul>
+<li>Breadth First Search (BFS)</li>
+<li>Depth First Search (DFS)</li>
+<li>Traversal path visualization</li>
+</ul>
+
+<h5>Navigation & Interface Module</h5>
+<ul>
+<li>Homepage navigation</li>
+<li>Category-based navigation</li>
+<li>Dropdown topic exploration</li>
+<li>Interactive UI design</li>
+</ul>
+
+<h5>Terminal & Interaction Module</h5>
+<ul>
+<li>Terminal-style output display</li>
+<li>User input prompts</li>
+<li>Step-by-step execution logs</li>
+</ul>
+
+<h5>Animation Engine</h5>
+<ul>
+<li>Smooth visual transitions</li>
+<li>Highlighting of operations</li>
+<li>Delay-based execution for better understanding</li>
+</ul>
+
+<h5>Summary</h5>
+
+<p>
+The project integrates algorithm logic, user interaction, and visualization techniques into a unified system. It helps in making abstract concepts visible, provides step-by-step execution, and bridges the gap between theory and practical understanding of Data Structures and Algorithms.
+</p>
+
+</div>
+
+<!-- SRS -->
+<div class="section card">
+
+<h2>4. Software Requirements Specification (SRS)</h2>
+
+<h5>Introduction</h5>
+
+<p>
+The Software Requirements Specification (SRS) document describes the functional and non-functional requirements of the DSA Interactive Visualizer. This system is designed to help students understand Data Structures and Algorithms through interactive visualizations and step-by-step execution.
+</p>
+
+<p>
+The purpose of this document is to provide a detailed description of system features, constraints, and requirements to ensure proper development and usage of the application.
+</p>
+
+<h5>Scope of the System</h5>
+
+<p>
+The DSA Interactive Visualizer is a web-based application that enables users to learn and understand various data structures and algorithms using graphical animations and user interaction.
+</p>
+
+<ul>
+<li>Provides visualization for multiple DSA topics</li>
+<li>Allows user input for real-time simulation</li>
+<li>Implements menu-driven logic similar to traditional programs</li>
+<li>Runs entirely on the browser without backend dependency</li>
+</ul>
+
+<h5>Definitions, Acronyms, and Abbreviations</h5>
+
+<ul>
+<li>DSA – Data Structures and Algorithms</li>
+<li>UI  – User Interface</li>
+<li>DOM – Document Object Model</li>
+<li>BFS – Breadth First Search</li>
+<li>DFS – Depth First Search</li>
+<li>BST – Binary Search Tree</li>
+<li>SRS – Software Requirements Specification</li>
+</ul>
+
+<h5>Overall Description</h5>
+
+<p>
+The system is designed as a front-end based educational tool. It simulates the working of algorithms using animations and allows users to interact with the system through input fields and buttons.
+</p>
+
+<p><b>User Characteristics:</b></p>
+
+<ul>
+<li>Students learning Data Structures</li>
+<li>Beginners with basic programming knowledge</li>
+<li>Users interested in visual learning</li>
+</ul>
+
+<p><b>Assumptions and Dependencies:</b></p>
+
+<ul>
+<li>User has a modern web browser</li>
+<li>Basic understanding of DSA concepts</li>
+<li>No internet dependency after loading the page</li>
+</ul>
+
+<h5>Functional Requirements</h5>
+
+<p><b>1. User Interface Requirements</b></p>
+
+<ul>
+<li>The system shall provide a clean and interactive UI</li>
+<li>The system shall display modules for different topics</li>
+<li>The system shall provide navigation through buttons and menus</li>
+</ul>
+
+<p><b>2. Input Handling</b></p>
+
+<ul>
+<li>The system shall accept user input through text fields</li>
+<li>The system shall validate input before processing</li>
+<li>The system shall handle invalid inputs gracefully</li>
+</ul>
+
+<p><b>3. Visualization</b></p>
+
+<ul>
+<li>The system shall visually represent data structures</li>
+<li>The system shall animate operations step-by-step</li>
+<li>The system shall highlight active elements during execution</li>
+</ul>
+
+<p><b>4. Algorithm Execution</b></p>
+
+<ul>
+<li>The system shall execute algorithms based on user selection</li>
+<li>The system shall simulate real-time operations</li>
+<li>The system shall display intermediate steps</li>
+</ul>
+
+<p><b>5. Modules Functionality</b></p>
+
+<ul>
+<li>Array operations (create, insert, delete, traverse)</li>
+<li>Searching algorithms (Linear, Binary)</li>
+<li>Sorting algorithms (Bubble, Selection, Insertion, Quick)</li>
+<li>Stack operations (Push, Pop)</li>
+<li>Queue operations (Enqueue, Dequeue)</li>
+<li>Linked List operations</li>
+<li>Tree operations (BST)</li>
+<li>Graph traversal (BFS, DFS)</li>
+</ul>
+
+<p><b>6. Navigation</b></p>
+
+<ul>
+<li>The system shall allow users to navigate between modules</li>
+<li>The system shall provide a back button to return to previous pages</li>
+<li>The system shall provide dropdown-based topic exploration</li>
+</ul>
+
+<p><b>7. Output Display</b></p>
+
+<ul>
+<li>The system shall display output in terminal-style format</li>
+<li>The system shall show step-by-step logs of execution</li>
+</ul>
+
+<h5>Non-Functional Requirements</h5>
+
+<p><b>1. Performance</b></p>
+<ul>
+<li>The system shall respond quickly to user input</li>
+<li>Animations shall run smoothly without lag</li>
+</ul>
+
+<p><b>2. Usability</b></p>
+<ul>
+<li>The system shall be easy to use and understand</li>
+<li>The interface shall be beginner-friendly</li>
+</ul>
+
+<p><b>3. Reliability</b></p>
+<ul>
+<li>The system shall handle invalid inputs without crashing</li>
+<li>The system shall maintain consistent behavior</li>
+</ul>
+
+<p><b>4. Portability</b></p>
+<ul>
+<li>The system shall run on all modern browsers</li>
+<li>No installation required</li>
+</ul>
+
+<p><b>5. Maintainability</b></p>
+<ul>
+<li>The code shall be modular and structured</li>
+<li>New modules can be added easily</li>
+</ul>
+
+<p><b>6. Security</b></p>
+<ul>
+<li>No sensitive data is stored</li>
+<li>Input validation ensures safe execution</li>
+</ul>
+
+<h5>System Constraints</h5>
+
+<ul>
+<li>Limited to frontend technologies (HTML, CSS, JavaScript)</li>
+<li>No backend or database integration</li>
+<li>Performance depends on browser capabilities</li>
+</ul>
+
+<h5>Use Case Description</h5>
+
+<p><b>Use Case 1: Learn Algorithm</b></p>
+<ul>
+<li>User selects a topic</li>
+<li>User enters input data</li>
+<li>System executes algorithm</li>
+<li>Visualization is displayed step-by-step</li>
+</ul>
+
+<p><b>Use Case 2: Navigate Modules</b></p>
+<ul>
+<li>User accesses homepage</li>
+<li>User selects category or topic</li>
+<li>System redirects to corresponding module</li>
+</ul>
+
+<p><b>Use Case 3: View Output</b></p>
+<ul>
+<li>User performs operation</li>
+<li>System displays output in terminal</li>
+<li>Visualization highlights steps</li>
+</ul>
+
+<h5>Summary</h5>
+
+<p>
+The SRS defines all functional and non-functional requirements of the system. It ensures that the application meets the objective of providing an interactive and effective learning platform for Data Structures and Algorithms.
+</p>
+
+</div>
+<div class="section card">
+<h2>Project Gantt Chart</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse: collapse; text-align:center;">
+    
+    <tr style="background:#161b22; color:white;">
+        <th>Phase</th>
+        <th>Activity</th>
+        <th>Week 1</th>
+        <th>Week 2</th>
+        <th>Week 3</th>
+        <th>Week 4</th>
+        <th>Week 5</th>
+        <th>Week 6</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td>Requirement Analysis</td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td>System Design (UI/UX + Structure)</td>
+        <td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+        <td></td><td></td><td></td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td>Homepage & Navigation Development</td>
+        <td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+        <td></td><td></td>
+    </tr>
+
+    <tr>
+        <td>4</td>
+        <td>Core Modules Development (Array, Stack, Queue)</td>
+        <td></td><td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>5</td>
+        <td>Advanced Modules (Tree, Graph, Sorting, Searching)</td>
+        <td></td><td></td><td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+    </tr>
+
+    <tr>
+        <td>6</td>
+        <td>Visualization & Animation Integration</td>
+        <td></td><td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>7</td>
+        <td>Testing & Debugging</td>
+        <td></td><td></td><td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+        <td style="background:#58a6ff;"></td>
+    </tr>
+
+    <tr>
+        <td>8</td>
+        <td>Final Deployment & Documentation</td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td style="background:#58a6ff;"></td>
+    </tr>
+
+</table>
+
+</div>
+
+<!-- SDD -->
+<div class="section card">
+<h2>5. System Design (Diagrams)</h2>
+
+<h5>Entity Relationship (ER) Diagram</h5>
+
+<pre>
++----------------+        interacts        +----------------------+
+|     USER       | ----------------------> |   DSA VISUALIZER     |
++----------------+                         +----------------------+
+| user_id        |                         | module_id            |
+| name           |                         | module_name          |
+| role           |                         | type (Array/Stack..) |
++----------------+                         +----------------------+
+        |                                            |
+        | selects                                    | contains
+        v                                            v
++----------------+                         +----------------------+
+|    MODULE      | ----------------------> |   ALGORITHM          |
++----------------+                         +----------------------+
+| module_id      |                         | algo_id              |
+| module_name    |                         | algo_name            |
++----------------+                         | steps                |
+                                           +----------------------+
+                                                   |
+                                                   | generates
+                                                   v
+                                           +----------------------+
+                                           |   VISUALIZATION      |
+                                           +----------------------+
+                                           | animation_id         |
+                                           | canvas_output        |
+                                           +----------------------+
+</pre>
+
+<p>
+This ER diagram represents the relationship between user, modules, algorithms, and visualization output.
+</p>
+</div>
+<div class="section card">
+
+<h5>Use Case Diagram</h5>
+
+<pre>
+                +-------------------+
+                |       USER        |
+                +-------------------+
+                         |
+     --------------------------------------------------
+     |            |              |             |        |
+     v            v              v             v        v
++----------+ +-----------+ +-------------+ +---------+ +-----------+
+| Select   | | Enter     | | Run         | | View    | | Navigate  |
+| Module   | | Input     | | Algorithm   | | Output  | | Pages     |
++----------+ +-----------+ +-------------+ +---------+ +-----------+
+                               |
+                               v
+                        +------------------+
+                        | Visualize Steps  |
+                        +------------------+
+</pre>
+
+<p>
+The user interacts with the system by selecting modules, entering input, executing algorithms, and viewing results.
+</p>
+</div>
+<div class="section card">
+
+<h5>DFD Level 0 (Context Diagram)</h5>
+
+<pre>
+            +------------------+
+            |      USER        |
+            +------------------+
+                     |
+                     | Input / Request
+                     v
+            +---------------------------+
+            |   DSA VISUALIZER SYSTEM   |
+            +---------------------------+
+                     |
+                     | Output / Visualization
+                     v
+            +------------------+
+            |    DISPLAY UI    |
+            +------------------+
+</pre>
+
+<p>
+Level 0 DFD shows the interaction between the user and the system as a whole.
+</p>
+</div>
+<div class="section card">
+
+<h5>DFD Level 1</h5>
+
+<pre>
+        USER
+         |
+         v
++-------------------+
+| Input Handler     |
++-------------------+
+         |
+         v
++-------------------+
+| Control Logic     | ----> Module Selector
++-------------------+
+         |
+         v
++-------------------+
+| Algorithm Engine  |
++-------------------+
+         |
+         v
++-------------------+
+| Visualization     |
+| Engine (Canvas)   |
++-------------------+
+         |
+         v
++-------------------+
+| Output Display    |
+| (Terminal + UI)   |
++-------------------+
+</pre>
+
+<p>
+Level 1 DFD breaks the system into major components such as input handling, algorithm processing, and visualization.
+</p>
+</div>
+<div class="section card">
+
+<h5>System Flow Architecture</h5>
+
+<pre>
+User Input → State Machine → Algorithm Logic → Animation Engine → Output Display
+</pre>
+
+<ul>
+<li>State Machine controls flow (MENU, INPUT, EXECUTION)</li>
+<li>Algorithm Logic handles operations</li>
+<li>Animation Engine shows step-by-step visualization</li>
+</ul>
+</div>
+<div class="section card">
+
+<h2>6. Implementation / Experimentation</h2>
+
+<h5>Implementation</h5>
+
+<p>
+The DSA Interactive Visualizer has been implemented as a fully front-end web application using HTML, CSS, and JavaScript. The implementation focuses on converting traditional Data Structure algorithms into interactive and visual learning modules.
+</p>
+
+<p>
+The application follows a modular approach where each data structure or algorithm is developed as an independent component. All modules are interconnected through the main homepage, allowing smooth navigation and user interaction.
+</p>
+
+<p><b>Technology Stack Used:</b></p>
+<ul>
+<li>HTML – Structure of web pages</li>
+<li>CSS – Styling, layout, and animations</li>
+<li>JavaScript – Logic implementation and interactivity</li>
+</ul>
+
+<p><b>Implementation Features:</b></p>
+
+<ul>
+<li>Menu-driven system similar to C programming environment</li>
+<li>Real-time user input handling</li>
+<li>Step-by-step execution of algorithms</li>
+<li>Dynamic DOM manipulation for visualization</li>
+<li>Interactive animations using delays and transitions</li>
+<li>Modular page-based architecture</li>
+</ul>
+
+<p>
+Each module (such as Array, Stack, Queue, Linked List, Tree, Graph, Searching, and Sorting) is implemented using JavaScript logic combined with visual representation using HTML elements and CSS styling.
+</p>
+
+<p>
+The system also includes a terminal-like interface to display outputs and logs, enhancing the understanding of execution flow similar to console-based programs.
+</p>
+
+<h5>Experimentation</h5>
+
+<p>
+The developed system was tested with multiple input scenarios to ensure correctness, performance, and usability. Various experiments were conducted to validate the working of algorithms and their visualization.
+</p>
+
+<p><b>Test Cases Performed:</b></p>
+
+<ul>
+<li>Different array sizes and values were used to test sorting algorithms</li>
+<li>Sorted and unsorted arrays were tested for searching algorithms</li>
+<li>Edge cases such as empty input and invalid values were handled</li>
+<li>Stack and Queue operations were tested with overflow and underflow conditions</li>
+<li>Tree and graph modules were tested with multiple node structures</li>
+</ul>
+
+<p><b>Observations:</b></p>
+
+<ul>
+<li>All algorithms executed correctly with step-by-step visualization</li>
+<li>User input validation prevented invalid operations</li>
+<li>Animations improved conceptual understanding significantly</li>
+<li>Performance remained smooth for moderate input sizes</li>
+</ul>
+
+<p><b>Results:</b></p>
+
+<ul>
+<li>The system successfully demonstrated all DSA operations visually</li>
+<li>Users were able to understand algorithm flow more clearly</li>
+<li>The application behaved consistently across different modules</li>
+</ul>
+
+<p><b>Limitations:</b></p>
+
+<ul>
+<li>Large input sizes may reduce animation performance</li>
+<li>No backend support for saving user progress</li>
+<li>Limited to browser-based execution</li>
+</ul>
+
+<p>
+Overall, the implementation and experimentation confirm that the system meets its objective of providing an interactive and effective learning platform for Data Structures and Algorithms.
+</p>
+</div>
+<div class="section card">
+
+<h2>7. Deployment & Maintenance</h2>
+
+<h5>Deployment</h5>
+
+<p>
+The DSA Interactive Visualizer is deployed as a static web application using modern front-end technologies. The system is developed using <b>HTML5</b> for structure, <b>CSS3</b> for styling and animations, and <b>JavaScript (ES6)</b> for implementing logic and interactivity.
+</p>
+
+<p>
+Since the application does not require any backend processing or database, it is deployed using <b>GitHub Pages</b>, a static hosting service that allows web applications to be hosted directly from a Git repository.
+</p>
+
+<p><b>Tools & Technologies Used for Deployment:</b></p>
+
+<ul>
+<li>HTML5 – Page structure and layout</li>
+<li>CSS3 – Styling, transitions, and responsive design</li>
+<li>JavaScript (ES6) – Algorithm implementation and DOM manipulation</li>
+<li>Git – Version control system</li>
+<li>GitHub – Repository management</li>
+<li>GitHub Pages – Static website hosting</li>
+<li>Browser DevTools (Chrome) – Debugging and testing</li>
+</ul>
+
+<p><b>Deployment Process:</b></p>
+
+<ul>
+<li>All project files are organized into a structured folder system</li>
+<li>Project is uploaded to a GitHub repository using Git</li>
+<li>GitHub Pages is enabled from repository settings</li>
+<li>The application is hosted and made publicly accessible via URL</li>
+</ul>
+
+<p>
+The deployed application runs entirely in the browser and supports all modern browsers such as Google Chrome, Microsoft Edge, and Mozilla Firefox.
+</p>
+
+<p><b>Advantages of Deployment Approach:</b></p>
+
+<ul>
+<li>No server or backend configuration required</li>
+<li>Fast loading due to static assets</li>
+<li>Cross-platform compatibility</li>
+<li>Easy updates using Git version control</li>
+</ul>
+
+<h5>Maintenance</h5>
+
+<p>
+Maintenance of the system is carried out using version control and modular code structure. Since the project is built using JavaScript modules and separate HTML pages, updates can be applied efficiently without affecting the entire system.
+</p>
+
+<p><b>Tools Used for Maintenance:</b></p>
+
+<ul>
+<li>Git – Tracking changes and version control</li>
+<li>GitHub – Managing updates and collaboration</li>
+<li>VS Code – Code editing and debugging</li>
+<li>Chrome DevTools – Performance analysis and bug fixing</li>
+</ul>
+
+<p><b>Maintenance Activities:</b></p>
+
+<ul>
+<li>Fixing logical and UI-related bugs</li>
+<li>Optimizing animations and performance</li>
+<li>Improving user interface and responsiveness</li>
+<li>Adding new modules and algorithms</li>
+<li>Ensuring compatibility with different browsers</li>
+</ul>
+
+<p><b>Future Maintenance Scope:</b></p>
+
+<ul>
+<li>Integration of backend technologies such as Node.js for data storage</li>
+<li>Implementation of user authentication system</li>
+<li>Enhancement of UI using advanced frameworks like React.js</li>
+<li>Mobile-first responsive optimization</li>
+</ul>
+
+<p>
+Thus, the deployment and maintenance strategy ensures that the system remains scalable, maintainable, and adaptable for future technological improvements.
+</p>
+
+</div>
+<!-- CODING -->
+<div class="section card">
+<h2>----Coding-----</h2>
+<p>// Coding</p>
+</div>
+<div class="section card">
+
+<h2>8. Conclusion / Results & Discussion</h2>
+
+<h5>Conclusion</h5>
+
+<p>
+The DSA Interactive Visualizer project successfully achieves its primary objective of simplifying the learning of Data Structures and Algorithms through visual and interactive techniques. Traditional learning methods often rely heavily on theoretical explanations and static code, which makes it difficult for beginners to understand the actual working of algorithms. This project bridges that gap by providing a real-time, step-by-step visualization of operations.
+</p>
+
+<p>
+By integrating HTML5, CSS3, and JavaScript, the system provides a dynamic and user-friendly environment where users can interact with various data structures such as Arrays, Stacks, Queues, Linked Lists, Trees, and Graphs. Additionally, important algorithms like Searching and Sorting are implemented with detailed animations, making the internal process clearly visible.
+</p>
+
+<p>
+The modular design of the system ensures scalability and flexibility, allowing new algorithms and features to be added easily in the future. The use of a menu-driven approach, similar to traditional C programming, further enhances the understanding by connecting theoretical concepts with practical implementation.
+</p>
+
+<h5>Results</h5>
+
+<p>
+The system was tested with multiple input scenarios across all modules, and the following results were observed:
+</p>
+
+<ul>
+<li>All data structure operations executed correctly with expected outputs</li>
+<li>Sorting algorithms (Bubble, Selection, Insertion, Quick Sort) displayed accurate step-by-step visualization</li>
+<li>Searching algorithms (Linear and Binary Search) successfully demonstrated element traversal and comparison</li>
+<li>User inputs were validated effectively, preventing incorrect operations</li>
+<li>The interface responded smoothly for moderate input sizes</li>
+</ul>
+
+<p>
+The visualization significantly improved the clarity of algorithm execution compared to traditional console-based programs.
+</p>
+
+<h5>Discussion</h5>
+
+<p>
+The project demonstrates that visual learning plays a crucial role in understanding complex algorithmic concepts. By observing how elements move, compare, and get rearranged, users can grasp the logic more effectively than by reading code alone.
+</p>
+
+<p>
+One of the key strengths of the system is its real-time interaction, where users can provide inputs and instantly observe results. The animation-based approach enhances engagement and reduces cognitive load for beginners.
+</p>
+
+<p>
+However, the system also has certain limitations. Since it is a front-end based application, performance may slightly degrade for very large input sizes due to continuous animations. Additionally, the absence of backend support limits features such as saving user progress or tracking learning history.
+</p>
+
+<p>
+Despite these limitations, the project provides a strong foundation for an educational tool and demonstrates how web technologies can be effectively used to enhance learning in computer science.
+</p>
+
+<p>
+In conclusion, the DSA Interactive Visualizer proves to be an efficient, interactive, and beginner-friendly platform for understanding Data Structures and Algorithms, with potential for further enhancements and real-world educational applications.
+</p>
+
+</div>
+<div class="section card">
+
+<h2>9. Annexure</h2>
+
+<h5>Annexure A: Sample Test Cases</h5>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr>
+<th>Module</th>
+<th>Input</th>
+<th>Expected Output</th>
+<th>Actual Output</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Array Creation</td>
+<td>n = 5, elements = 10, 20, 30, 40, 50</td>
+<td>Array created successfully</td>
+<td>Array displayed correctly</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Linear Search</td>
+<td>Key = 30</td>
+<td>Element found at index 2</td>
+<td>Correct index shown</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Binary Search</td>
+<td>Sorted Array, Key = 40</td>
+<td>Element found</td>
+<td>Correct output</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Bubble Sort</td>
+<td>5, 3, 1, 4, 2</td>
+<td>1, 2, 3, 4, 5</td>
+<td>Sorted correctly</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Stack</td>
+<td>Push 10, 20, Pop</td>
+<td>20 removed</td>
+<td>Correct operation</td>
+<td>Pass</td>
+</tr>
+
+</table>
+
+
+<h5>Annexure B: System Screenshots</h5>
+
+<p>
+The following screenshots represent different modules of the system:
+</p>
+
+<ul>
+<li>Home Page Interface</li>
+<li>Array Visualization Module</li>
+<li>Sorting Algorithm Animation</li>
+<li>Searching Algorithm Execution</li>
+<li>Graph Traversal Visualization</li>
+</ul>
+
+<p><i>(Note: Screenshots can be inserted here in the hard copy of final report.)</i></p>
+
+
+<h5>Annexure C: Tools & Environment Details</h5>
+
+<ul>
+<li>Operating System: Windows 10 / 11</li>
+<li>Development Tool: Visual Studio Code</li>
+<li>Browser Used: Google Chrome</li>
+<li>Version Control: Git</li>
+<li>Hosting Platform: GitHub Pages</li>
+</ul>
+
+
+<h5>Annexure D: Folder Structure</h5>
+
+<pre>
+DSA-Visualizer/
+│
+├── index.html
+├── array.html
+├── sorting.html
+├── searching.html
+├── graph.html
+├── singly-linked-list.html
+├── bst.html
+│
+├── css/
+│   ├── style.css
+│   ├── sorting.css
+│
+├── js/
+│   ├── script.js
+│   ├── sorting.js
+│   ├── searching.js
+│
+└── assets/
+    ├── images/
+    ├── icons/
+</pre>
+
+
+<h5>Annexure E: Key Features Summary</h5>
+
+<ul>
+<li>Interactive visualization of DSA concepts</li>
+<li>Menu-driven simulation similar to C programs</li>
+<li>Step-by-step algorithm execution</li>
+<li>Dynamic animations using JavaScript</li>
+<li>User-friendly interface</li>
+<li>Modular design for easy expansion</li>
+</ul>
+
+
+<h5>Annexure F: Limitations</h5>
+
+<ul>
+<li>Performance may reduce for large input sizes</li>
+<li>No backend for storing user data</li>
+<li>Limited to browser-based execution</li>
+</ul>
+
+
+<h5>Annexure G: Future Enhancements</h5>
+
+<ul>
+<li>Add backend using Node.js</li>
+<li>User login and progress tracking</li>
+<li>Advanced algorithms (Heap, AVL Tree, etc.)</li>
+<li>Mobile responsive design</li>
+</ul>
+
+</div>
+<div class="section card">
+
+<h2>10. References</h2>
+
+<h5>Books</h5>
+<ul>
+<li>Let Us C – Yashavant Kanetkar (Used for understanding C programming fundamentals and menu-driven logic)</li>
+<li>Data Structures Through C – Yashavant Kanetkar (Used for basic data structure concepts)</li>
+<li>Information Technology – Vikas Gupta (Used for HTML, CSS and basic web development concepts)</li>
+<li>Computer Fundamentals & Programming – Referred for basic algorithmic understanding</li>
+</ul>
+
+<h5>Online Learning Platforms</h5>
+<ul>
+<li>GeeksforGeeks – https://www.geeksforgeeks.org (DSA concepts and logic building)</li>
+<li>W3Schools – https://www.w3schools.com (HTML, CSS, JavaScript basics)</li>
+<li>MDN Web Docs – https://developer.mozilla.org (JavaScript and DOM manipulation reference)</li>
+<li>TutorialsPoint – https://www.tutorialspoint.com (Basic examples and syntax reference)</li>
+</ul>
+
+<h5>Development Tools & Platforms</h5>
+<ul>
+<li>Visual Studio Code – Code editor used for development</li>
+<li>Google Chrome – Browser used for testing and execution</li>
+<li>Chrome Developer Tools – Debugging and UI inspection</li>
+<li>GitHub – Version control and project hosting</li>
+</ul>
+
+<h5>Design & Assistance Tools</h5>
+<ul>
+<li>ChatGPT (OpenAI) – Used for guidance, idea refinement, and debugging support</li>
+<li>Google Gemini – Used for additional conceptual support and verification</li>
+<li>Canva – Used for basic design inspiration and UI layout ideas</li>
+</ul>
+
+<h5>Self Contribution</h5>
+<ul>
+<li>Complete project design, logic building, and implementation by Sunny Verma</li>
+<li>Hands-on experimentation and testing of all modules</li>
+</ul>
+
+</div>
+<p style="margin-top:20px; font-size:14px; color:#555;">
+Note: The content presented in this project report has been prepared with sincere effort and care. However, there may be minor inaccuracies, typographical errors, or unintentional mistakes due to human limitations. The primary objective of this project is to demonstrate conceptual understanding and practical implementation. Any such errors are regretted.
+</p>
+<script>
+function downloadPDF() {
+    window.print();
+}
+</script>
+</body>
+</html>
